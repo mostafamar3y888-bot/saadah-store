@@ -6,7 +6,7 @@ const CONFIG = {
     SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbw08t4z6Qi8uF-C_EScKNXBvQ5AECw1p7p1YwHQRCCJVf0UrKlDNUECXi9h-NXySdrqhQ/exec',
 
     // ضع رقم واتساب السعودي بصيغة دولية بدون + (مثال: 966501234567)
-    WHATSAPP_NUMBER: '+966575353984',
+    WHATSAPP_NUMBER: '+9660579161644',
 
     // ضع معرفات البكسلات عند جاهزيتها وسيتم ربطها تلقائياً
     PIXELS: {
@@ -203,14 +203,14 @@ function captureAttribution() {
     if (hasAny) {
         try {
             sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(fresh));
-        } catch {}
+        } catch { }
         return fresh;
     }
 
     try {
         const stored = sessionStorage.getItem(UTM_STORAGE_KEY);
         if (stored) return JSON.parse(stored);
-    } catch {}
+    } catch { }
 
     return fresh;
 }
@@ -283,7 +283,7 @@ function firePurchaseOnce(refCode, payload) {
         if (fired.includes(refCode)) return;
         fired.push(refCode);
         sessionStorage.setItem(PURCHASED_REFS_KEY, JSON.stringify(fired));
-    } catch {}
+    } catch { }
     trackEvent('Purchase', { ...payload, eventId: refCode });
 }
 
@@ -819,7 +819,7 @@ function loadCart() {
 function saveCart() {
     try {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    } catch {}
+    } catch { }
 }
 
 function getTotalQty() {
@@ -1251,7 +1251,13 @@ function closeCartDrawer() {
 }
 
 function scrollToCheckout() {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = document.getElementById('orderFormCard') || document.getElementById('leadForm') || document.getElementById('contact');
+    if (target) {
+        const navHeight = (navbar ? navbar.offsetHeight : 74) + 16;
+        const targetTop = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    }
+
     if (cart.length > 0) {
         trackEvent('InitiateCheckout', {
             ids: cart.map(i => i.productId),
@@ -1259,9 +1265,20 @@ function scrollToCheckout() {
             value: getTotalPrice()
         });
     }
+
     setTimeout(() => {
-        const nameInput = document.getElementById('name');
-        if (nameInput && !nameInput.value.trim()) nameInput.focus({ preventScroll: true });
+        if (target) {
+            target.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.35)';
+            setTimeout(() => {
+                target.style.boxShadow = '';
+            }, 1300);
+        }
+        const firstEmptyField = cart.length === 0
+            ? document.getElementById('quickProductSelect')
+            : document.getElementById('name');
+        if (firstEmptyField && !firstEmptyField.value.trim()) {
+            firstEmptyField.focus({ preventScroll: true });
+        }
     }, 650);
 }
 
@@ -1355,6 +1372,16 @@ document.addEventListener('click', (e) => {
         if (action === 'inc') updateItemQty(key, 1);
         else if (action === 'dec') updateItemQty(key, -1);
         else if (action === 'remove') removeItem(key);
+        return;
+    }
+
+    // 8. Any direct order / checkout anchor link jumps straight to the form card
+    const checkoutLink = e.target.closest('a[href="#orderFormCard"], a[href="#contact"], .js-goto-form');
+    if (checkoutLink) {
+        e.preventDefault();
+        closeCartDrawer();
+        closeQuickView();
+        scrollToCheckout();
     }
 });
 

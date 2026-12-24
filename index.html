@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>متجر السعادة - عناية صحية موثوقة وتوصيل لكل المملكة</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 48s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 27c0 11.4-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -39,7 +41,7 @@
                 <li><a href="#offers">العروض</a></li>
                 <li><a href="#reviews">التقييمات</a></li>
                 <li><a href="#faq">الأسئلة الشائعة</a></li>
-                <li><a href="#contact">أتمّ طلبك</a></li>
+                <li><a href="#orderFormCard">أتمّ طلبك</a></li>
             </ul>
 
             <div class="nav-actions">
@@ -48,7 +50,8 @@
                     <span class="cart-trigger-label">السلة</span>
                     <span id="cartCount" class="cart-badge">0</span>
                 </button>
-                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="القائمة"
+                    aria-expanded="false" aria-controls="mobileNav">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -63,7 +66,7 @@
             <a href="#how-it-works">كيف تطلب</a>
             <a href="#reviews">آراء العملاء</a>
             <a href="#faq">الأسئلة الشائعة</a>
-            <a href="#contact" class="mobile-nav-cta">أتمّ طلبك الحين <i class="fas fa-arrow-left"></i></a>
+            <a href="#orderFormCard" class="mobile-nav-cta">أتمّ طلبك الحين <i class="fas fa-arrow-left"></i></a>
         </div>
     </nav>
 
@@ -90,37 +93,51 @@
 
                 <h1 id="heroTitle">صحتك وراحتك <br><span class="gradient-text">أهم استثمار لك</span></h1>
 
-                <p class="hero-lead" id="heroLead">باقات عناية صحية مختارة بعناية وجودة مضمونة. اطلبها الحين بدقيقة بدون تسجيل حساب، وتدفع وقت الاستلام عند باب بيتك في أي محافظة بالسعودية.</p>
+                <p class="hero-lead" id="heroLead">باقات عناية صحية مختارة بعناية وجودة مضمونة. اطلبها الحين بدقيقة بدون
+                    تسجيل حساب، وتدفع وقت الاستلام عند باب بيتك في أي محافظة بالسعودية.</p>
 
                 <div class="hero-btns">
                     <button type="button" id="heroPrimaryCta" class="btn-primary btn-lg">
                         شوف العروض والباقات
                         <i class="fas fa-arrow-left"></i>
                     </button>
-                    <a href="#contact" class="btn-outline btn-lg">
+                    <a href="#orderFormCard" class="btn-outline btn-lg js-goto-form">
                         اطلب مباشرة
                     </a>
                 </div>
 
-                <div class="hero-trust-row">
-                    <div class="trust-mini">
-                        <i class="fas fa-check-circle"></i>
-                        <span>تغليف سري وآمن</span>
+                <!-- Clear Store Purpose & Product Benefits Card -->
+                <div class="hero-about-box">
+                    <div class="hero-about-head">
+                        <span class="about-dot"><i class="fas fa-heart-pulse"></i></span>
+                        <strong>وش هو متجر السعادة ووش فايدة المنتجات؟</strong>
                     </div>
-                    <div class="trust-mini">
-                        <i class="fas fa-check-circle"></i>
-                        <span>دفع عند الاستلام</span>
-                    </div>
-                    <div class="trust-mini">
-                        <i class="fas fa-check-circle"></i>
-                        <span>استبدال سهل للتالف أو الخطأ</span>
+                    <p class="hero-about-text">متجر سعودي متخصص في منتجات <strong>العناية الرجالية والزوجية</strong> (كريمات تأخير، بخاخات، جيل، وكبسولات مختارة) عشان تساعدك بأداء أفضل وثقة أعلى بكل خصوصية وأمان.</p>
+                    <div class="hero-benefits-grid">
+                        <div class="hb-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تدعم الانتصاب والنشاط</span>
+                        </div>
+                        <div class="hb-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تساعد على تأخير القذف</span>
+                        </div>
+                        <div class="hb-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ترفع الثقة والحيوية</span>
+                        </div>
+                        <div class="hb-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تغليف سري ودفع عند الاستلام</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="hero-visual">
                 <div class="hero-card-frame">
-                    <img id="heroProductImg" src="image/image-1.jpeg" alt="منتجات متجر السعادة الصحية" class="hero-product-img">
+                    <img id="heroProductImg" src="image/image-1.jpeg" alt="منتجات متجر السعادة الصحية"
+                        class="hero-product-img">
                     <div class="hero-float-card card-top">
                         <div class="float-icon emerald"><i class="fas fa-shield-halved"></i></div>
                         <div>
@@ -182,19 +199,23 @@
                     <div class="showcase-stage">
                         <img id="showcaseMainImg" src="image/image-1.jpeg" alt="معاينة المجموعة">
                         <div class="showcase-overlay-info">
-                            <span class="showcase-pill"><i class="fas fa-photo-film"></i> معاينة حقيقية للمنتج والتغليف</span>
+                            <span class="showcase-pill"><i class="fas fa-photo-film"></i> معاينة حقيقية للمنتج
+                                والتغليف</span>
                             <h3 id="showcaseTitle">المجموعة الأساسية — كريم CAIQING</h3>
                         </div>
-                        <button type="button" id="showcaseQuickViewBtn" class="showcase-play-btn" aria-label="عرض تفاصيل المجموعة">
+                        <button type="button" id="showcaseQuickViewBtn" class="showcase-play-btn"
+                            aria-label="عرض تفاصيل المجموعة">
                             <i class="fas fa-expand"></i>
                             <span>شوف التفاصيل</span>
                         </button>
                     </div>
                     <div class="showcase-thumbs" id="showcaseThumbs" role="tablist" aria-label="صور المجموعات">
-                        <button type="button" class="thumb-btn active" data-product-id="basic" aria-label="المجموعة الأساسية">
+                        <button type="button" class="thumb-btn active" data-product-id="basic"
+                            aria-label="المجموعة الأساسية">
                             <img src="image/image-1.jpeg" alt="المجموعة الأساسية">
                         </button>
-                        <button type="button" class="thumb-btn" data-product-id="basic2" aria-label="المجموعة الأساسية 2">
+                        <button type="button" class="thumb-btn" data-product-id="basic2"
+                            aria-label="المجموعة الأساسية 2">
                             <img src="image/image-2.jpeg" alt="المجموعة الأساسية 2">
                         </button>
                         <button type="button" class="thumb-btn" data-product-id="special" aria-label="المجموعة الخاصة">
@@ -203,7 +224,8 @@
                         <button type="button" class="thumb-btn" data-product-id="diamond" aria-label="المجموعة الماسية">
                             <img src="image/image-6.jpeg" alt="المجموعة الماسية">
                         </button>
-                        <button type="button" class="thumb-btn" data-product-id="advanced" aria-label="المجموعة المتقدمة">
+                        <button type="button" class="thumb-btn" data-product-id="advanced"
+                            aria-label="المجموعة المتقدمة">
                             <img src="image/image-3.jpeg" alt="المجموعة المتقدمة">
                         </button>
                         <button type="button" class="thumb-btn" data-product-id="premium" aria-label="المجموعة المميزة">
@@ -215,7 +237,8 @@
                 <div class="showcase-copy">
                     <span class="section-eyebrow">قبل ما تطلب</span>
                     <h2>شوف المنتج بوضوح <span>وخلّك واثق من اختيارك</span></h2>
-                    <p>تصفّح صور كل مجموعة من المصغّرات، واضغط على أي منتج عشان تشوف وش داخل الباقة وطريقة الاستخدام قبل تضيفه للسلة.</p>
+                    <p>تصفّح صور كل مجموعة من المصغّرات، واضغط على أي منتج عشان تشوف وش داخل الباقة وطريقة الاستخدام قبل
+                        تضيفه للسلة.</p>
 
                     <div class="showcase-points">
                         <div class="sp-item">
@@ -236,7 +259,8 @@
                         <button type="button" id="showcaseOrderBtn" class="btn-primary btn-lg">
                             <i class="fas fa-bolt"></i> اطلب هذه المجموعة الحين
                         </button>
-                        <a href="#" class="btn-whatsapp btn-lg js-whatsapp-link" data-context="الاستفسار عن المجموعة الأساسية">
+                        <a href="#" class="btn-whatsapp btn-lg js-whatsapp-link"
+                            data-context="الاستفسار عن المجموعة الأساسية">
                             <i class="fab fa-whatsapp"></i> اسألنا واتساب
                         </a>
                     </div>
@@ -258,7 +282,8 @@
                 <button type="button" class="guide-card featured" data-jump-product="basic">
                     <span class="guide-tag">الأنسب للبداية</span>
                     <strong>كريم CAIQING — المجموعة الأساسية</strong>
-                    <span class="guide-line">كريم عناية رجالية يساعد على تأخير القذف وإطالة المدة بقوام خفيف (50 مل).</span>
+                    <span class="guide-line">كريم عناية رجالية يساعد على تأخير القذف وإطالة المدة بقوام خفيف (50
+                        مل).</span>
                     <span class="guide-price">تبدأ من 155 ريال <i class="fas fa-arrow-left"></i></span>
                 </button>
 
@@ -286,7 +311,8 @@
                 <button type="button" class="guide-card" data-jump-product="basic2">
                     <span class="guide-tag">إصدار ثاني</span>
                     <strong>كريم XXXL — الأساسية 2</strong>
-                    <span class="guide-line">كريم عناية يومية للرجال يدعم الحيوية والترطيب والشعور بالثقة (50 مل).</span>
+                    <span class="guide-line">كريم عناية يومية للرجال يدعم الحيوية والترطيب والشعور بالثقة (50
+                        مل).</span>
                     <span class="guide-price">تبدأ من 155 ريال <i class="fas fa-arrow-left"></i></span>
                 </button>
 
@@ -311,16 +337,21 @@
 
             <!-- Filter Tabs -->
             <div class="filter-tabs" role="tablist" aria-label="تصفية العروض">
-                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">كل العروض (6)</button>
-                <button type="button" class="filter-tab" data-filter="bestseller" role="tab" aria-selected="false">الأكثر طلباً</button>
-                <button type="button" class="filter-tab" data-filter="value" role="tab" aria-selected="false">أعلى توفير</button>
+                <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">كل
+                    العروض (6)</button>
+                <button type="button" class="filter-tab" data-filter="bestseller" role="tab"
+                    aria-selected="false">الأكثر طلباً</button>
+                <button type="button" class="filter-tab" data-filter="value" role="tab" aria-selected="false">أعلى
+                    توفير</button>
             </div>
 
             <div class="products-grid" id="productsGrid">
                 <!-- Card 1: Basic (Flagship Spotlight) -->
-                <article class="product-card spotlight-card" id="card-basic" data-product-id="basic" data-category="bestseller">
+                <article class="product-card spotlight-card" id="card-basic" data-product-id="basic"
+                    data-category="bestseller">
                     <div class="spotlight-ribbon"><i class="fas fa-crown"></i> الأكثر طلباً — الأنسب للبداية</div>
-                    <div class="product-media" data-quick-view="basic" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة الأساسية">
+                    <div class="product-media" data-quick-view="basic" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة الأساسية">
                         <img src="image/image-1.jpeg" alt="المجموعة الأساسية" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
                     </div>
@@ -330,7 +361,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة الأساسية — كريم CAIQING</h3>
-                        <p class="product-desc">كريم للعناية الرجالية مصمّم للمساعدة على تأخير القذف وإطالة المدة ودعم الثقة والراحة وقت العلاقة، بقوام خفيف وسريع الامتصاص (50 مل).</p>
+                        <p class="product-desc">كريم للعناية الرجالية مصمّم للمساعدة على تأخير القذف وإطالة المدة ودعم
+                            الثقة والراحة وقت العلاقة، بقوام خفيف وسريع الامتصاص (50 مل).</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة الأساسية">
                             <button type="button" class="tier" data-tier="1">
@@ -345,7 +377,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 121 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 121 ريال</em></span>
                                     <span class="tier-unit">94.5 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -356,7 +389,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 235 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 235
+                                            ريال</em></span>
                                     <span class="tier-unit">76.7 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -384,7 +418,8 @@
 
                 <!-- Card 2: Basic 2 -->
                 <article class="product-card" id="card-basic2" data-product-id="basic2" data-category="value">
-                    <div class="product-media" data-quick-view="basic2" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة الأساسية 2">
+                    <div class="product-media" data-quick-view="basic2" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة الأساسية 2">
                         <span class="product-badge badge-primary">إصدار مميز</span>
                         <img src="image/image-2.jpeg" alt="المجموعة الأساسية 2" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
@@ -395,7 +430,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة الأساسية 2 — كريم XXXL</h3>
-                        <p class="product-desc">كريم موضعي للعناية اليومية بالرجال، يساعد على ترطيب البشرة ودعم الشعور بالامتلاء والحيوية وتعزيز الثقة بالنفس (50 مل).</p>
+                        <p class="product-desc">كريم موضعي للعناية اليومية بالرجال، يساعد على ترطيب البشرة ودعم الشعور
+                            بالامتلاء والحيوية وتعزيز الثقة بالنفس (50 مل).</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة الأساسية 2">
                             <button type="button" class="tier" data-tier="1">
@@ -410,7 +446,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 121 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 121 ريال</em></span>
                                     <span class="tier-unit">94.5 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -421,7 +458,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 235 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 235
+                                            ريال</em></span>
                                     <span class="tier-unit">76.7 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -449,7 +487,8 @@
 
                 <!-- Card 3: Special -->
                 <article class="product-card" id="card-special" data-product-id="special" data-category="value">
-                    <div class="product-media" data-quick-view="special" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة الخاصة">
+                    <div class="product-media" data-quick-view="special" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة الخاصة">
                         <span class="product-badge badge-amber">عرض اقتصادي</span>
                         <img src="image/image-5.jpeg" alt="المجموعة الخاصة" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
@@ -460,7 +499,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة الخاصة — بخاخ فيجا 50000</h3>
-                        <p class="product-desc">بخاخ موضعي بفيتامين E يساعد على تأخير القذف وتقليل الحساسية الزايدة عشان تعيش لحظتك بهدوء وتحكم أطول — سهل وسريع بالاستخدام.</p>
+                        <p class="product-desc">بخاخ موضعي بفيتامين E يساعد على تأخير القذف وتقليل الحساسية الزايدة عشان
+                            تعيش لحظتك بهدوء وتحكم أطول — سهل وسريع بالاستخدام.</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة الخاصة">
                             <button type="button" class="tier" data-tier="1">
@@ -475,7 +515,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 80 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 80 ريال</em></span>
                                     <span class="tier-unit">85 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -486,7 +527,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 165 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 165
+                                            ريال</em></span>
                                     <span class="tier-unit">70 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -514,7 +556,8 @@
 
                 <!-- Card 4: Diamond -->
                 <article class="product-card" id="card-diamond" data-product-id="diamond" data-category="bestseller">
-                    <div class="product-media" data-quick-view="diamond" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة الماسية">
+                    <div class="product-media" data-quick-view="diamond" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة الماسية">
                         <span class="product-badge badge-emerald">ترشيح العملاء</span>
                         <img src="image/image-6.jpeg" alt="المجموعة الماسية" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
@@ -525,7 +568,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة الماسية — كبسولات راعي الغنم</h3>
-                        <p class="product-desc">كبسولات مخصصة للرجال تساعد على دعم الانتصاب والنشاط، وتحافظ على القوة والطاقة، وتساهم في تأخير القذف المبكر وتعزز ثقتك بنفسك.</p>
+                        <p class="product-desc">كبسولات مخصصة للرجال تساعد على دعم الانتصاب والنشاط، وتحافظ على القوة
+                            والطاقة، وتساهم في تأخير القذف المبكر وتعزز ثقتك بنفسك.</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة الماسية">
                             <button type="button" class="tier" data-tier="1">
@@ -540,7 +584,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 100 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 100 ريال</em></span>
                                     <span class="tier-unit">95 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -551,7 +596,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 200 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 200
+                                            ريال</em></span>
                                     <span class="tier-unit">78.3 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -579,7 +625,8 @@
 
                 <!-- Card 5: Advanced -->
                 <article class="product-card" id="card-advanced" data-product-id="advanced" data-category="value">
-                    <div class="product-media" data-quick-view="advanced" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة المتقدمة">
+                    <div class="product-media" data-quick-view="advanced" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة المتقدمة">
                         <span class="product-badge badge-dark">باقة VIP</span>
                         <img src="image/image-3.jpeg" alt="المجموعة المتقدمة" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
@@ -590,7 +637,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة المتقدمة — تيتان جيل</h3>
-                        <p class="product-desc">جيل موضعي للرجال سريع الامتصاص يساعد على دعم الانتصاب وإطالة مدة العلاقة وزيادة الحيوية والرغبة مع إحساس بالراحة والمرونة.</p>
+                        <p class="product-desc">جيل موضعي للرجال سريع الامتصاص يساعد على دعم الانتصاب وإطالة مدة العلاقة
+                            وزيادة الحيوية والرغبة مع إحساس بالراحة والمرونة.</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة المتقدمة">
                             <button type="button" class="tier" data-tier="1">
@@ -605,7 +653,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 65 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 65 ريال</em></span>
                                     <span class="tier-unit">87.5 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -616,7 +665,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 160 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 160
+                                            ريال</em></span>
                                     <span class="tier-unit">66.7 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -627,7 +677,8 @@
                         </div>
 
                         <div class="card-cta-group">
-                            <button type="button" class="btn-primary full-width btn-add-cart" data-product-id="advanced">
+                            <button type="button" class="btn-primary full-width btn-add-cart"
+                                data-product-id="advanced">
                                 <i class="fas fa-cart-plus"></i> أضف للسلة
                             </button>
                             <div class="card-sub-ctas">
@@ -644,7 +695,8 @@
 
                 <!-- Card 6: Premium -->
                 <article class="product-card" id="card-premium" data-product-id="premium" data-category="bestseller">
-                    <div class="product-media" data-quick-view="premium" role="button" tabindex="0" aria-label="عرض تفاصيل المجموعة المميزة">
+                    <div class="product-media" data-quick-view="premium" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل المجموعة المميزة">
                         <span class="product-badge badge-primary">عناية خاصة</span>
                         <img src="image/image-4.jpeg" alt="المجموعة المميزة" loading="lazy">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
@@ -655,7 +707,8 @@
                             <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
                         </div>
                         <h3>المجموعة المميزة — كريم ماكس مان</h3>
-                        <p class="product-desc">كريم موضعي للرجال يجمع بين دعم الانتصاب والمساعدة على تأخير القذف، مناسب للي يدورون على أداء أقوى وتحكم أفضل وثقة أعلى.</p>
+                        <p class="product-desc">كريم موضعي للرجال يجمع بين دعم الانتصاب والمساعدة على تأخير القذف، مناسب
+                            للي يدورون على أداء أقوى وتحكم أفضل وثقة أعلى.</p>
 
                         <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة المجموعة المميزة">
                             <button type="button" class="tier" data-tier="1">
@@ -670,7 +723,8 @@
                             <button type="button" class="tier best-value selected" data-tier="2">
                                 <span class="tier-top-pill">اختيار الأغلب</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين <em>وفّر 65 ريال</em></span>
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبتين
+                                        <em>وفّر 65 ريال</em></span>
                                     <span class="tier-unit">87.5 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -681,7 +735,8 @@
                             <button type="button" class="tier" data-tier="3">
                                 <span class="tier-top-pill value-pill">أفضل قيمة</span>
                                 <span class="tier-main">
-                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 160 ريال</em></span>
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 160
+                                            ريال</em></span>
                                     <span class="tier-unit">66.7 ريال للحبة بس</span>
                                 </span>
                                 <span class="tier-pricing">
@@ -755,7 +810,8 @@
 
             <div class="review-filters" role="tablist" aria-label="تصفية التقييمات">
                 <button type="button" class="review-filter-btn active" data-review-filter="all">الكل (6)</button>
-                <button type="button" class="review-filter-btn" data-review-filter="photo"><i class="fas fa-camera"></i> بالصور (3)</button>
+                <button type="button" class="review-filter-btn" data-review-filter="photo"><i class="fas fa-camera"></i>
+                    بالصور (3)</button>
                 <button type="button" class="review-filter-btn" data-review-filter="الرياض">الرياض</button>
                 <button type="button" class="review-filter-btn" data-review-filter="جدة">جدة</button>
                 <button type="button" class="review-filter-btn" data-review-filter="الدمام">الدمام</button>
@@ -763,17 +819,20 @@
 
             <div class="reviews-grid" id="reviewsGrid">
                 <article class="review-card" data-city="الرياض" data-has-photo="true">
-                    <div class="review-photo-wrap" data-lightbox-img="image/image-1.jpeg" data-lightbox-caption="طلب العميل - المجموعة الأساسية (الرياض)">
+                    <div class="review-photo-wrap" data-lightbox-img="image/image-1.jpeg"
+                        data-lightbox-caption="طلب العميل - المجموعة الأساسية (الرياض)">
                         <img src="image/image-1.jpeg" alt="صورة المجموعة الأساسية" loading="lazy">
                         <span class="photo-tag"><i class="fas fa-camera"></i> صورة الطلب</span>
                     </div>
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميل موثّق</span>
                     </div>
-                    <p class="review-text">"التوصيل للرياض سريع والتغليف سري ومرتب جداً، طلبت باقة الحبتين من المجموعة الأساسية ووفر عليّ كثير مقارنة بالحبة."</p>
+                    <p class="review-text">"التوصيل للرياض سريع والتغليف سري ومرتب جداً، طلبت باقة الحبتين من المجموعة
+                        الأساسية ووفر عليّ كثير مقارنة بالحبة."</p>
                     <div class="review-author">
                         <div class="avatar">ف</div>
                         <div>
@@ -784,17 +843,20 @@
                 </article>
 
                 <article class="review-card" data-city="جدة" data-has-photo="true">
-                    <div class="review-photo-wrap" data-lightbox-img="image/image-6.jpeg" data-lightbox-caption="طلب العميلة - المجموعة الماسية (جدة)">
+                    <div class="review-photo-wrap" data-lightbox-img="image/image-6.jpeg"
+                        data-lightbox-caption="طلب العميلة - المجموعة الماسية (جدة)">
                         <img src="image/image-6.jpeg" alt="صورة المجموعة الماسية" loading="lazy">
                         <span class="photo-tag"><i class="fas fa-camera"></i> صورة الطلب</span>
                     </div>
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميلة موثّقة</span>
                     </div>
-                    <p class="review-text">"أحلى شي إن الدفع عند الاستلام وما فيه أي تعقيد، اخترت جدة وحطيت عنواني وتواصلوا معي للتأكيد قبل الشحن."</p>
+                    <p class="review-text">"أحلى شي إن الدفع عند الاستلام وما فيه أي تعقيد، اخترت جدة وحطيت عنواني
+                        وتواصلوا معي للتأكيد قبل الشحن."</p>
                     <div class="review-author">
                         <div class="avatar emerald">ن</div>
                         <div>
@@ -805,17 +867,20 @@
                 </article>
 
                 <article class="review-card" data-city="الدمام" data-has-photo="true">
-                    <div class="review-photo-wrap" data-lightbox-img="image/image-3.jpeg" data-lightbox-caption="طلب العميل - المجموعة المتقدمة (الدمام)">
+                    <div class="review-photo-wrap" data-lightbox-img="image/image-3.jpeg"
+                        data-lightbox-caption="طلب العميل - المجموعة المتقدمة (الدمام)">
                         <img src="image/image-3.jpeg" alt="صورة المجموعة المتقدمة" loading="lazy">
                         <span class="photo-tag"><i class="fas fa-camera"></i> صورة الطلب</span>
                     </div>
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميل موثّق</span>
                     </div>
-                    <p class="review-text">"خذيت باقة 3 حبات من المجموعة المتقدمة، سعر الحبة يطلع ممتاز والتعامل مع الدعم في واتساب كان قمة الذوق."</p>
+                    <p class="review-text">"خذيت باقة 3 حبات من المجموعة المتقدمة، سعر الحبة يطلع ممتاز والتعامل مع
+                        الدعم في واتساب كان قمة الذوق."</p>
                     <div class="review-author">
                         <div class="avatar amber">خ</div>
                         <div>
@@ -828,11 +893,13 @@
                 <article class="review-card" data-city="الرياض" data-has-photo="false">
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميل موثّق</span>
                     </div>
-                    <p class="review-text">"ثاني مرة أطلب منهم، أكثر شي عجبني وضوح السعر في السلة وسهولة اختيار الحي والمحافظة من الجوال."</p>
+                    <p class="review-text">"ثاني مرة أطلب منهم، أكثر شي عجبني وضوح السعر في السلة وسهولة اختيار الحي
+                        والمحافظة من الجوال."</p>
                     <div class="review-author">
                         <div class="avatar">س</div>
                         <div>
@@ -845,11 +912,13 @@
                 <article class="review-card" data-city="جدة" data-has-photo="false">
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميل موثّق</span>
                     </div>
-                    <p class="review-text">"التغليف نظيف ومحكم ويحافظ على الخصوصية، المندوب اتصل قبل ما يوصل ودفعت عند الباب بكل سهولة."</p>
+                    <p class="review-text">"التغليف نظيف ومحكم ويحافظ على الخصوصية، المندوب اتصل قبل ما يوصل ودفعت عند
+                        الباب بكل سهولة."</p>
                     <div class="review-author">
                         <div class="avatar emerald">ع</div>
                         <div>
@@ -862,11 +931,13 @@
                 <article class="review-card" data-city="الدمام" data-has-photo="false">
                     <div class="review-head">
                         <div class="review-stars">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="verified-tag"><i class="fas fa-check-circle"></i> عميلة موثّقة</span>
                     </div>
-                    <p class="review-text">"كنت مترددة أول مرة واستفسرت بالواتساب وردوا علي بسرعة وبوضوح، بعدها طلبت باقة الحبتين ووصلتني ممتازة."</p>
+                    <p class="review-text">"كنت مترددة أول مرة واستفسرت بالواتساب وردوا علي بسرعة وبوضوح، بعدها طلبت
+                        باقة الحبتين ووصلتني ممتازة."</p>
                     <div class="review-author">
                         <div class="avatar amber">م</div>
                         <div>
@@ -890,7 +961,8 @@
                 </div>
                 <div class="cta-banner-actions">
                     <a href="#offers" class="btn-white btn-lg">اختار باقتك الحين <i class="fas fa-arrow-left"></i></a>
-                    <a href="#" class="btn-ghost-white btn-lg js-whatsapp-link" data-context="الاستفسار عن باقات التوفير"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+                    <a href="#" class="btn-ghost-white btn-lg js-whatsapp-link"
+                        data-context="الاستفسار عن باقات التوفير"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
                 </div>
             </div>
         </div>
@@ -903,7 +975,8 @@
                 <div class="shipping-info">
                     <span class="section-eyebrow">الشحن والضمان</span>
                     <h2>توصيل لكل المملكة <span>وسياسة استبدال واضحة</span></h2>
-                    <p>نغطي جميع المناطق الإدارية الـ 13 بتغليف سري وآمن. وإذا وصلك المنتج فيه أي تلف أو خطأ في التجهيز، نستبدله لك بسهولة بدون أي تعقيد.</p>
+                    <p>نغطي جميع المناطق الإدارية الـ 13 بتغليف سري وآمن. وإذا وصلك المنتج فيه أي تلف أو خطأ في التجهيز،
+                        نستبدله لك بسهولة بدون أي تعقيد.</p>
                 </div>
                 <div class="regions-grid">
                     <div class="region-pill">
@@ -955,7 +1028,8 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>إيه نعم، كل الطلبات تجهز بتغليف سري ومحكم بدون توضيح محتوى الطلب من الخارج، عشان تستلمه وأنت مرتاح وبخصوصية تامة.</p>
+                        <p>إيه نعم، كل الطلبات تجهز بتغليف سري ومحكم بدون توضيح محتوى الطلب من الخارج، عشان تستلمه وأنت
+                            مرتاح وبخصوصية تامة.</p>
                     </div>
                 </div>
 
@@ -965,7 +1039,8 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>إذا وصلك الطلب فيه أي تلف من الشحن أو منتج مختلف عن اللي طلبته، تواصل معنا خلال 7 أيام من الاستلام على واتساب مع صورة للشحنة، ونرتب لك الاستبدال بكل سهولة.</p>
+                        <p>إذا وصلك الطلب فيه أي تلف من الشحن أو منتج مختلف عن اللي طلبته، تواصل معنا خلال 7 أيام من
+                            الاستلام على واتساب مع صورة للشحنة، ونرتب لك الاستبدال بكل سهولة.</p>
                     </div>
                 </div>
 
@@ -975,7 +1050,8 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>نعم، الدفع عند الاستلام متاح في جميع مناطق المملكة الـ 13. ما تحتاج بطاقة بنكية ولا دفع إلكتروني الحين.</p>
+                        <p>نعم، الدفع عند الاستلام متاح في جميع مناطق المملكة الـ 13. ما تحتاج بطاقة بنكية ولا دفع
+                            إلكتروني الحين.</p>
                     </div>
                 </div>
 
@@ -985,7 +1061,8 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>عادةً يوصلك الطلب خلال 2 إلى 4 أيام عمل للمدن الرئيسية، ومن 3 إلى 5 أيام عمل لباقي المحافظات.</p>
+                        <p>عادةً يوصلك الطلب خلال 2 إلى 4 أيام عمل للمدن الرئيسية، ومن 3 إلى 5 أيام عمل لباقي المحافظات.
+                        </p>
                     </div>
                 </div>
 
@@ -995,7 +1072,8 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>أكيد! من السلة تقدر تزوّد أو تنقص الكمية، وتقدر ترقّي باقتك من حبتين إلى 3 حبات بضغطة وحدة عشان توفر أكثر.</p>
+                        <p>أكيد! من السلة تقدر تزوّد أو تنقص الكمية، وتقدر ترقّي باقتك من حبتين إلى 3 حبات بضغطة وحدة
+                            عشان توفر أكثر.</p>
                     </div>
                 </div>
             </div>
@@ -1006,7 +1084,8 @@
                     <h3>عندك سؤال قبل ما تأكّد طلبك؟</h3>
                     <p>راسلنا على واتساب ورسالتك بتكون جاهزة بالباقة اللي تصفّحتها — نرد عليك بسرعة ونخدمك.</p>
                 </div>
-                <a href="#" class="btn-whatsapp btn-lg js-whatsapp-link" id="faqWhatsappBtn" data-context="استفسار عام قبل الطلب">
+                <a href="#" class="btn-whatsapp btn-lg js-whatsapp-link" id="faqWhatsappBtn"
+                    data-context="استفسار عام قبل الطلب">
                     <i class="fab fa-whatsapp"></i> كلّمنا على واتساب
                 </a>
             </div>
@@ -1054,7 +1133,7 @@
                     </div>
                 </div>
 
-                <div class="contact-form">
+                <div class="contact-form" id="orderFormCard">
                     <div class="form-header">
                         <h3><i class="fas fa-clipboard-check"></i> بيانات التوصيل</h3>
                         <p>فضلاً اكتب بياناتك صح عشان يوصل طلبك بدون أي تأخير</p>
@@ -1108,7 +1187,8 @@
                             <label for="name">الاسم الكامل <span class="required-star">*</span></label>
                             <div class="input-with-icon">
                                 <i class="fas fa-user"></i>
-                                <input type="text" id="name" placeholder="مثلاً: محمد عبدالله العتيبي" autocomplete="name" required>
+                                <input type="text" id="name" placeholder="مثلاً: محمد عبدالله العتيبي"
+                                    autocomplete="name" required>
                             </div>
                         </div>
 
@@ -1116,7 +1196,8 @@
                             <label for="phone">رقم الجوال <span class="required-star">*</span></label>
                             <div class="input-with-icon">
                                 <i class="fas fa-phone"></i>
-                                <input type="tel" id="phone" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel" required>
+                                <input type="tel" id="phone" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"
+                                    required>
                             </div>
                             <small class="field-hint">اكتب رقم جوالك السعودي مثل: 0501234567</small>
                         </div>
@@ -1127,9 +1208,11 @@
                             <div class="city-search-wrap">
                                 <div class="input-with-icon">
                                     <i class="fas fa-magnifying-glass"></i>
-                                    <input type="text" id="citySearch" placeholder="اكتب مثلاً: جدة، الرياض، الدمام، أبها..." autocomplete="off">
+                                    <input type="text" id="citySearch"
+                                        placeholder="اكتب مثلاً: جدة، الرياض، الدمام، أبها..." autocomplete="off">
                                 </div>
-                                <div id="citySearchResults" class="city-search-results" role="listbox" aria-label="نتائج البحث عن المحافظة" hidden></div>
+                                <div id="citySearchResults" class="city-search-results" role="listbox"
+                                    aria-label="نتائج البحث عن المحافظة" hidden></div>
                             </div>
                         </div>
 
@@ -1159,7 +1242,9 @@
                             <label for="address">العنوان بالتفصيل <span class="required-star">*</span></label>
                             <div class="input-with-icon textarea-icon">
                                 <i class="fas fa-map-marked-alt"></i>
-                                <textarea id="address" rows="3" placeholder="الحي، اسم الشارع، رقم المبنى أو الدور، وأقرب معلم لك" required></textarea>
+                                <textarea id="address" rows="3"
+                                    placeholder="الحي، اسم الشارع، رقم المبنى أو الدور، وأقرب معلم لك"
+                                    required></textarea>
                             </div>
                         </div>
 
@@ -1172,7 +1257,8 @@
                             تغليف سري وآمن • توصيل لباب البيت • ما تدفع شي إلا وقت الاستلام
                         </p>
 
-                        <a href="#" class="form-whatsapp-alt js-whatsapp-link" id="formWhatsappBtn" data-context="مساعدة في إتمام الطلب">
+                        <a href="#" class="form-whatsapp-alt js-whatsapp-link" id="formWhatsappBtn"
+                            data-context="مساعدة في إتمام الطلب">
                             <i class="fab fa-whatsapp"></i> تفضّل تطلب أو تستفسر عبر واتساب؟ اضغط هنا
                         </a>
                     </form>
@@ -1190,7 +1276,8 @@
                         <span class="logo-mark"><i class="fas fa-heart-pulse"></i></span>
                         <span class="logo-text">متجر <strong>السعادة</strong></span>
                     </a>
-                    <p>متجر سعودي يهتم بصحتك وراحتك، نوفر لك منتجات مختارة بعناية مع تغليف سري وتوصيل سريع لكل مناطق المملكة ودفع عند الاستلام.</p>
+                    <p>متجر سعودي يهتم بصحتك وراحتك، نوفر لك منتجات مختارة بعناية مع تغليف سري وتوصيل سريع لكل مناطق
+                        المملكة ودفع عند الاستلام.</p>
                     <div class="footer-trust-chips">
                         <span><i class="fas fa-hand-holding-dollar"></i> دفع عند الاستلام</span>
                         <span><i class="fas fa-user-shield"></i> تغليف سري</span>
@@ -1213,7 +1300,7 @@
                     <ul>
                         <li><a href="#reviews">آراء العملاء</a></li>
                         <li><a href="#faq">الأسئلة الشائعة وسياسة الاستبدال</a></li>
-                        <li><a href="#contact">أتمّ طلبك</a></li>
+                        <li><a href="#orderFormCard">أتمّ طلبك</a></li>
                     </ul>
                 </div>
 
@@ -1221,7 +1308,8 @@
                     <h4>تواصل معنا</h4>
                     <p class="footer-support-note">متواجدين لخدمتك والرد على استفساراتك قبل وبعد الطلب.</p>
                     <div class="social-icons">
-                        <a href="#" class="js-whatsapp-link" data-context="استفسار من الموقع" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="js-whatsapp-link" data-context="استفسار من الموقع" aria-label="واتساب"><i
+                                class="fab fa-whatsapp"></i></a>
                         <a href="#" aria-label="انستقرام"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="سناب شات"><i class="fab fa-snapchat"></i></a>
                     </div>
@@ -1249,7 +1337,8 @@
         </div>
         <div class="floating-cart-actions">
             <button type="button" id="floatingOpenCartBtn" class="btn-bar-ghost">اعرض السلة</button>
-            <a href="#contact" id="floatingCheckoutBtn" class="btn-primary small-btn">كمّل الطلب <i class="fas fa-arrow-left"></i></a>
+            <a href="#orderFormCard" id="floatingCheckoutBtn" class="btn-primary small-btn js-goto-form">كمّل الطلب <i
+                    class="fas fa-arrow-left"></i></a>
         </div>
     </div>
 
@@ -1330,7 +1419,8 @@
                     <div class="qv-info-box">
                         <h4><i class="fas fa-box-open"></i> وش داخل الباقة؟</h4>
                         <ul id="qvContents"></ul>
-                        <p class="qv-usage"><strong><i class="fas fa-clipboard-list"></i> طريقة الاستخدام:</strong> <span id="qvUsage"></span></p>
+                        <p class="qv-usage"><strong><i class="fas fa-clipboard-list"></i> طريقة الاستخدام:</strong>
+                            <span id="qvUsage"></span></p>
                     </div>
 
                     <div id="qvTiers" class="pricing-tiers qv-tiers"></div>
@@ -1369,7 +1459,8 @@
                 <i class="fas fa-check"></i>
             </div>
             <h3 id="orderModalTitle">يا هلا بك! تم استلام طلبك بنجاح</h3>
-            <p class="order-modal-subtitle">فريقنا بيتواصل معك قريب على جوالك لتأكيد الطلب وتوصيله بتغليف سري لباب بيتك.</p>
+            <p class="order-modal-subtitle">فريقنا بيتواصل معك قريب على جوالك لتأكيد الطلب وتوصيله بتغليف سري لباب بيتك.
+            </p>
             <div class="order-ref-badge">
                 رقم الطلب: <strong id="orderRefNumber">#SA-1001</strong>
             </div>
@@ -1377,10 +1468,12 @@
                 <!-- Populated dynamically -->
             </div>
             <div class="order-modal-actions">
-                <a href="#" id="orderWhatsappConfirmBtn" class="btn-whatsapp full-width btn-lg" target="_blank" rel="noopener">
+                <a href="#" id="orderWhatsappConfirmBtn" class="btn-whatsapp full-width btn-lg" target="_blank"
+                    rel="noopener">
                     <i class="fab fa-whatsapp"></i> أكّد طلبك أسرع عبر واتساب
                 </a>
-                <button type="button" id="closeOrderModalBtn" class="btn-outline full-width">تمام، الله يعطيك العافية</button>
+                <button type="button" id="closeOrderModalBtn" class="btn-outline full-width">تمام، الله يعطيك
+                    العافية</button>
             </div>
         </div>
     </div>
