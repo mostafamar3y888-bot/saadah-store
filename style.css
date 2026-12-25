@@ -1,37 +1,42 @@
 :root {
-    --bg: #ffffff;
-    --bg-soft: #f6f8fb;
-    --bg-dark: #0b1220;
-    --ink: #0f172a;
-    --ink-secondary: #334155;
-    --muted: #64748b;
-    --border: #e5e9f0;
-    --border-strong: #cbd5e1;
+    --bg: #faf9f6;
+    --bg-soft: #f2f1ec;
+    --bg-dark: #071914;
+    --ink: #0f1715;
+    --ink-secondary: #2d3d38;
+    --muted: #5b6d67;
+    --border: #e4e1d7;
+    --border-strong: #cbc6b8;
 
-    --emerald: #059669;
+    --emerald: #065f46;
+    --emerald-royal: #064e3b;
     --emerald-light: #10b981;
-    --emerald-soft: #ecfdf5;
-    --sky: #0284c7;
-    --sky-dark: #0369a1;
-    --sky-soft: #e0f2fe;
-    --amber: #d97706;
-    --amber-soft: #fffbeb;
+    --emerald-soft: #eaf5f0;
+    --gold: #c8a24b;
+    --gold-light: #e2c779;
+    --gold-soft: #fbf5e6;
+    --sky: #0f766e;
+    --sky-dark: #115e59;
+    --sky-soft: #e6f4f1;
+    --amber: #b48324;
+    --amber-soft: #fbf5e6;
     --whatsapp: #16a34a;
     --whatsapp-dark: #15803d;
     --danger: #dc2626;
 
-    --gradient-brand: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0284c7 100%);
-    --gradient-dark: linear-gradient(135deg, #0b1220 0%, #132238 100%);
+    --gradient-brand: linear-gradient(135deg, #064e3b 0%, #065f46 58%, #047857 100%);
+    --gradient-gold: linear-gradient(135deg, #c8a24b 0%, #e2c779 50%, #b58d34 100%);
+    --gradient-dark: linear-gradient(135deg, #071914 0%, #0b2d24 55%, #06382b 100%);
 
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 22px;
     --radius-xl: 28px;
 
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
-    --shadow-md: 0 16px 38px -16px rgba(15, 23, 42, 0.14);
-    --shadow-lg: 0 28px 60px -20px rgba(15, 23, 42, 0.22);
+    --shadow-xs: 0 2px 6px rgba(7, 25, 20, 0.04);
+    --shadow-sm: 0 10px 26px -12px rgba(7, 25, 20, 0.1);
+    --shadow-md: 0 18px 42px -18px rgba(7, 25, 20, 0.16);
+    --shadow-lg: 0 30px 66px -22px rgba(7, 25, 20, 0.28);
 
     --font-main: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -2861,5 +2866,918 @@ a {
     .summary-item img {
         width: 50px;
         height: 50px;
+    }
+}
+
+/* ======================================================
+   QUIET LUXURY POLISH LAYER (Emerald + Warm Gold + Warm Ivory)
+====================================================== */
+
+/* 1. Top Scroll Progress Bar */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--emerald-light) 55%, var(--gold-light) 100%);
+    z-index: 9999;
+    pointer-events: none;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(200, 162, 75, 0.5);
+}
+
+/* 2. Refined Announcement Bar */
+.announcement-bar {
+    background: #05120e;
+    border-bottom: 1px solid rgba(200, 162, 75, 0.24);
+    color: #e7efe9;
+}
+
+.announcement-inner i {
+    color: var(--gold-light);
+}
+
+/* 3. Luxury Navbar */
+.navbar {
+    background: rgba(250, 249, 246, 0.9);
+    border-bottom: 1px solid rgba(200, 162, 75, 0.14);
+}
+
+.navbar.scrolled {
+    background: rgba(250, 249, 246, 0.97);
+    border-bottom-color: rgba(200, 162, 75, 0.28);
+    box-shadow: 0 10px 30px -18px rgba(6, 78, 59, 0.22);
+}
+
+.logo-mark {
+    background: var(--gradient-dark);
+    color: var(--gold-light);
+    border: 1px solid rgba(200, 162, 75, 0.45);
+    box-shadow: 0 8px 18px -8px rgba(6, 78, 59, 0.55);
+}
+
+.cart-trigger-btn {
+    background: var(--emerald-royal);
+    border: 1px solid rgba(200, 162, 75, 0.35);
+    box-shadow: 0 8px 20px -10px rgba(6, 78, 59, 0.55);
+}
+
+.cart-trigger-btn:hover {
+    background: #053e2f;
+}
+
+.cart-badge {
+    background: var(--gradient-gold);
+    color: #071914;
+}
+
+/* 4. Dark Luxury Hero Section */
+.hero {
+    background:
+        radial-gradient(ellipse at 78% 12%, rgba(16, 185, 129, 0.24) 0%, transparent 48%),
+        radial-gradient(ellipse at 14% 85%, rgba(200, 162, 75, 0.18) 0%, transparent 44%),
+        linear-gradient(155deg, #071914 0%, #0a2a21 52%, #061d17 100%);
+    color: #f8faf9;
+    border-bottom: 1px solid rgba(200, 162, 75, 0.22);
+}
+
+.hero-mesh {
+    background-image: radial-gradient(rgba(226, 199, 121, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 100%);
+    opacity: 0.7;
+}
+
+.hero-pill {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(226, 199, 121, 0.3);
+    color: #e6f0ec;
+}
+
+.hero-pill .stars {
+    color: var(--gold-light);
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    letter-spacing: -0.015em;
+}
+
+.hero .gradient-text {
+    background: linear-gradient(135deg, #e7d18c 0%, #c8a24b 55%, #f3e4b2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+    color: #c8dad3;
+}
+
+.hero .btn-primary {
+    background: var(--gradient-gold);
+    color: #071914;
+    box-shadow: 0 12px 30px -10px rgba(200, 162, 75, 0.65);
+}
+
+.hero .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 16px 34px -10px rgba(226, 199, 121, 0.75);
+}
+
+.hero .btn-outline {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(226, 199, 121, 0.45);
+    color: #f8faf9;
+    backdrop-filter: blur(10px);
+}
+
+.hero .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold-light);
+}
+
+.hero-about-box {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(226, 199, 121, 0.28);
+    box-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-about-head {
+    color: #ffffff;
+}
+
+.about-dot {
+    background: rgba(200, 162, 75, 0.18);
+    color: var(--gold-light);
+    border: 1px solid rgba(226, 199, 121, 0.35);
+}
+
+.hero-about-text {
+    color: #d1e2db;
+}
+
+.hero-about-text strong {
+    color: var(--gold-light);
+}
+
+.hero-benefits-grid {
+    border-top-color: rgba(226, 199, 121, 0.2);
+}
+
+.hb-item {
+    color: #f2f7f4;
+}
+
+.hb-item i {
+    color: #34d399;
+}
+
+.hero-card-frame {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(226, 199, 121, 0.38);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 32px 70px -22px rgba(0, 0, 0, 0.55);
+}
+
+.hero-float-card {
+    background: rgba(250, 249, 246, 0.96);
+    border: 1px solid rgba(200, 162, 75, 0.35);
+    color: var(--ink);
+}
+
+.hero-float-card .float-icon.emerald {
+    background: var(--gold-soft);
+    color: var(--amber);
+}
+
+/* 5. Shimmer Animation on Primary CTAs & Spotlight Ribbon */
+.btn-primary,
+.spotlight-ribbon {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after,
+.spotlight-ribbon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+    transform: skewX(-18deg);
+    animation: luxuryShimmer 4.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes luxuryShimmer {
+    0%, 62% { left: -120%; }
+    100% { left: 160%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary::after,
+    .spotlight-ribbon::after {
+        animation: none;
+    }
+}
+
+/* 6. Luxury Section Headers & Eyebrows */
+.section-eyebrow {
+    background: var(--gold-soft);
+    color: #8a6418;
+    border: 1px solid rgba(200, 162, 75, 0.4);
+    letter-spacing: 0.01em;
+}
+
+.perks-strip {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.perk-icon {
+    background: var(--gold-soft);
+    color: var(--amber);
+    border: 1px solid rgba(200, 162, 75, 0.28);
+}
+
+/* 7. Unified Product Cards & Image Frames */
+.offers-section,
+.reviews-section,
+.contact-section,
+.guide-section {
+    background: var(--bg);
+}
+
+.product-card {
+    background: #ffffff;
+    border-color: var(--border);
+    box-shadow: 0 10px 28px -18px rgba(7, 25, 20, 0.14);
+}
+
+.product-card:hover {
+    border-color: rgba(200, 162, 75, 0.55);
+    box-shadow: 0 24px 48px -20px rgba(6, 78, 59, 0.22);
+}
+
+.product-card.spotlight-card {
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 24px 52px -20px rgba(200, 162, 75, 0.35);
+}
+
+.spotlight-ribbon {
+    background: var(--gradient-dark);
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(200, 162, 75, 0.35);
+}
+
+.product-media {
+    background: #f4f2ec;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-media img {
+    height: auto;
+    aspect-ratio: 4 / 3.85;
+    object-fit: cover;
+}
+
+.quick-view-chip {
+    background: rgba(7, 25, 20, 0.78);
+    border: 1px solid rgba(226, 199, 121, 0.35);
+}
+
+.badge-amber {
+    background: var(--gradient-gold);
+    color: #071914;
+}
+
+.badge-emerald {
+    background: var(--emerald-royal);
+}
+
+.meta-rating i,
+.review-stars {
+    color: var(--gold);
+}
+
+.tier-top-pill {
+    background: var(--emerald-royal);
+}
+
+.tier-top-pill.value-pill {
+    background: var(--gradient-gold);
+    color: #071914;
+}
+
+.tier.selected {
+    background: var(--emerald-soft);
+    border-color: var(--emerald-royal);
+    box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12), 0 10px 20px -12px rgba(6, 78, 59, 0.3);
+}
+
+/* 8. Elegant Quote Accent on Review Cards */
+.review-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+}
+
+.review-card::before {
+    content: "”";
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    font-size: 3.4rem;
+    line-height: 1;
+    color: rgba(200, 162, 75, 0.22);
+    font-family: Georgia, serif;
+    pointer-events: none;
+}
+
+.review-card:hover {
+    border-color: rgba(200, 162, 75, 0.48);
+    box-shadow: var(--shadow-md);
+}
+
+/* 9. Refined Showcase, Guide, Shipping & Checkout Cards */
+.guide-card {
+    background: #ffffff;
+    border-color: var(--border);
+}
+
+.guide-card.featured {
+    background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--gold-soft) 100%);
+    border-color: rgba(200, 162, 75, 0.55);
+}
+
+.shipping-card {
+    background: linear-gradient(135deg, #f0f6f3 0%, #fbf7ed 100%);
+    border: 1px solid rgba(200, 162, 75, 0.34);
+}
+
+.contact-form {
+    border: 1.5px solid rgba(200, 162, 75, 0.36);
+    box-shadow: 0 26px 56px -24px rgba(7, 25, 20, 0.18);
+}
+
+.cta-banner {
+    background: var(--gradient-dark);
+    border: 1px solid rgba(200, 162, 75, 0.3);
+}
+
+.cta-eyebrow {
+    color: var(--gold-light);
+}
+
+.floating-cart-bar {
+    background: rgba(7, 25, 20, 0.96);
+    border-color: rgba(226, 199, 121, 0.32);
+}
+
+.floating-cart-icon span {
+    background: var(--gradient-gold);
+    color: #071914;
+}
+
+.site-footer {
+    background: #05120e;
+    border-top: 1px solid rgba(200, 162, 75, 0.2);
+}
+
+.footer-logo .logo-text strong {
+    color: var(--gold-light);
+}
+
+.footer-trust-chips i {
+    color: var(--gold-light);
+}
+
+.social-icons a:hover {
+    background: var(--gradient-gold);
+    border-color: var(--gold);
+    color: #071914;
+}
+
+/* ======================================================
+   DESIGNER FINISHING TOUCHES (Agency-Level Polish)
+====================================================== */
+
+/* A. Custom Scrollbar & Gold Text Selection */
+::selection {
+    background: rgba(200, 162, 75, 0.28);
+    color: #064e3b;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f2f1ec;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #065f46 0%, #c8a24b 100%);
+    border-radius: 999px;
+    border: 2px solid #f2f1ec;
+}
+
+/* B. Smooth Luxury Announcement Marquee Ticker */
+.announcement-bar {
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerSlide 32s linear infinite;
+}
+
+.announcement-bar:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-left: 28px;
+    white-space: nowrap;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.ticker-group span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ticker-group i {
+    color: var(--gold-light);
+}
+
+.ticker-group .dot-sep {
+    color: var(--gold);
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+@keyframes tickerSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .ticker-group:last-child {
+        display: none;
+    }
+}
+
+/* C. Hero Ambient Glow + Sculpted Wave Divider */
+.hero {
+    padding-bottom: 104px;
+    border-bottom: none;
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.hero-ambient-glow {
+    position: absolute;
+    inset: -26px;
+    border-radius: 42px;
+    background: radial-gradient(circle at 50% 45%, rgba(200, 162, 75, 0.28) 0%, rgba(16, 185, 129, 0.2) 45%, transparent 72%);
+    filter: blur(28px);
+    z-index: 0;
+    animation: glowBreath 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes glowBreath {
+    0% { opacity: 0.65; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1.04); }
+}
+
+.hero-card-frame {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 62px;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.hero-wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* D. Golden Accent Underline under Section Headings */
+.section-header h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 14px;
+}
+
+.section-header h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--emerald-royal) 0%, var(--gold) 55%, var(--gold-light) 100%);
+}
+
+/* E. Product Card Image Vignette & Elevated Hover Depth */
+.product-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 58%, rgba(7, 25, 20, 0.28) 100%);
+    pointer-events: none;
+}
+
+.product-card {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.28s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(226, 199, 121, 0.9), rgba(6, 78, 59, 0.35), rgba(200, 162, 75, 0.8));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* F. Elegant Step Connector Line (Desktop / Laptop) */
+@media (min-width: 1025px) {
+    .steps-grid {
+        position: relative;
+    }
+
+    .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 56px;
+        right: 16%;
+        left: 16%;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, rgba(200, 162, 75, 0.6) 0 10px, transparent 10px 18px);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .step-card {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.step-card:hover {
+    border-color: rgba(200, 162, 75, 0.55);
+}
+
+/* G. Subtle Luxury Glow on Floating Back-to-Top Button */
+.back-to-top-btn {
+    position: fixed;
+    left: 20px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(226, 199, 121, 0.55);
+    background: var(--emerald-royal);
+    color: var(--gold-light);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 12px 28px -8px rgba(7, 25, 20, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+    z-index: 1100;
+}
+
+.back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+    background: var(--gradient-gold);
+    color: #071914;
+    transform: translateY(-3px);
+}
+
+body.has-cart-bar .back-to-top-btn {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* H. Refined Subtle Ambient Background on Shipping & Contact */
+.contact-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-section::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    top: -120px;
+    left: -140px;
+    background: radial-gradient(circle, rgba(200, 162, 75, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.contact-section::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    bottom: -140px;
+    right: -140px;
+    background: radial-gradient(circle, rgba(6, 78, 59, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.contact-section > .container {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding-bottom: 72px;
+    }
+
+    .hero-wave {
+        height: 40px;
+    }
+
+    .back-to-top-btn {
+        left: 14px;
+        bottom: 18px;
+        width: 42px;
+        height: 42px;
+    }
+
+    body.has-cart-bar .back-to-top-btn {
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ======================================================
+   SIGNATURE VISUAL CRAFT (Wave Footer, Active Nav,
+   Segmented Filters, Silk Texture & Avatar Halos)
+====================================================== */
+
+/* 1. Sculpted Footer Wave Divider */
+.footer-wave {
+    background: var(--bg);
+    line-height: 0;
+    height: 54px;
+    margin-bottom: -1px;
+    pointer-events: none;
+}
+
+.footer-wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.site-footer {
+    border-top: none;
+    padding-top: 52px;
+}
+
+/* 2. Active Section Scroll-Spy Indicator in Navbar */
+.nav-links a {
+    padding: 6px 2px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--emerald-royal) 100%);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+    width: 100%;
+}
+
+.nav-links a.active-link {
+    color: var(--emerald-royal);
+}
+
+/* 3. Segmented-Control Tray for Filter Tabs & Review Filters */
+.filter-tabs,
+.review-filters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 999px;
+    background: #efeee8;
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 3px rgba(7, 25, 20, 0.06);
+    margin: 0 auto 36px;
+}
+
+.offers-section .container,
+.reviews-section .container {
+    display: flex;
+    flex-direction: column;
+}
+
+.offers-section .products-grid,
+.reviews-section .reviews-grid,
+.offers-section .section-header,
+.reviews-section .section-header {
+    width: 100%;
+}
+
+.filter-tab,
+.review-filter-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    padding: 9px 18px;
+}
+
+.filter-tab:hover,
+.review-filter-btn:hover {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--emerald-royal);
+}
+
+.filter-tab.active,
+.review-filter-btn.active {
+    background: var(--emerald-royal);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(6, 78, 59, 0.55);
+}
+
+/* 4. Subtle Diagonal Silk Lattice on CTA Banner & Shipping Card */
+.cta-banner {
+    background-image:
+        repeating-linear-gradient(135deg, rgba(226, 199, 121, 0.045) 0 1px, transparent 1px 22px),
+        linear-gradient(135deg, #071914 0%, #0b2d24 55%, #06382b 100%);
+    box-shadow: 0 28px 60px -24px rgba(7, 25, 20, 0.45);
+}
+
+.shipping-card {
+    background-image:
+        radial-gradient(circle at 88% 18%, rgba(200, 162, 75, 0.14) 0%, transparent 42%),
+        linear-gradient(135deg, #f0f6f3 0%, #fbf7ed 100%);
+    box-shadow: 0 18px 42px -24px rgba(7, 25, 20, 0.18);
+}
+
+.region-pill {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.region-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200, 162, 75, 0.55);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 5. Golden Halo Ring on Review Avatars & Showcase Polish */
+.review-author .avatar {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px rgba(200, 162, 75, 0.45);
+}
+
+.showcase-media-card {
+    border-color: rgba(200, 162, 75, 0.32);
+    box-shadow: 0 26px 56px -24px rgba(7, 25, 20, 0.24);
+}
+
+.showcase-stage {
+    box-shadow: inset 0 0 0 1px rgba(226, 199, 121, 0.25);
+}
+
+.faq-item {
+    border-color: var(--border);
+    box-shadow: var(--shadow-xs);
+}
+
+.faq-item.open {
+    border-color: rgba(200, 162, 75, 0.6);
+    box-shadow: 0 14px 30px -18px rgba(6, 78, 59, 0.22);
+}
+
+.faq-whatsapp-box {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8f4 100%);
+    border-color: rgba(6, 78, 59, 0.22);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 6. Refined Hairline Gold Divider Above Checkout Submit */
+.submit-cta-btn {
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.contact-form .form-header {
+    border-bottom-color: rgba(200, 162, 75, 0.28);
+}
+
+.contact-form .form-header h3 i {
+    color: var(--gold);
+}
+
+/* 7. Staggered Reveal Feel (Zero delay on hover) */
+.guide-grid .guide-card:nth-child(2),
+.products-grid .product-card:nth-child(2),
+.reviews-grid .review-card:nth-child(2),
+.steps-grid .step-card:nth-child(2) {
+    transition-delay: 60ms;
+}
+
+.guide-grid .guide-card:nth-child(3),
+.products-grid .product-card:nth-child(3),
+.reviews-grid .review-card:nth-child(3),
+.steps-grid .step-card:nth-child(3) {
+    transition-delay: 120ms;
+}
+
+.guide-grid .guide-card:hover,
+.products-grid .product-card:hover,
+.reviews-grid .review-card:hover,
+.steps-grid .step-card:hover {
+    transition-delay: 0ms;
+}
+
+@media (max-width: 640px) {
+    .footer-wave {
+        height: 36px;
+    }
+
+    .filter-tabs,
+    .review-filters {
+        border-radius: 18px;
+        width: 100%;
+    }
+
+    .filter-tab,
+    .review-filter-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 8px 12px;
     }
 }

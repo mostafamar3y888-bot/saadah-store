@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>متجر السعادة - عناية صحية موثوقة وتوصيل لكل المملكة</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 48s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 27c0 11.4-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Cpath d='M32 48s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 27c0 11.4-16 21-16 21z' fill='%23d4af5a'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
@@ -16,14 +16,32 @@
 
 <body>
 
-    <!-- Top Announcement Bar -->
-    <div class="announcement-bar">
-        <div class="container announcement-inner">
-            <span><i class="fas fa-truck-fast"></i> توصيل سريع لجميع مناطق ومحافظات المملكة</span>
-            <span class="dot-sep" aria-hidden="true">•</span>
-            <span><i class="fas fa-hand-holding-dollar"></i> الدفع عند الاستلام بكل أمان</span>
-            <span class="dot-sep" aria-hidden="true">•</span>
-            <span><i class="fas fa-box"></i> تغليف سري وآمن 100%</span>
+    <!-- Scroll Reading Progress Bar -->
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- Top Announcement Bar (Smooth Luxury Ticker) -->
+    <div class="announcement-bar" aria-label="مميزات الشحن والدفع">
+        <div class="ticker-track">
+            <div class="ticker-group">
+                <span><i class="fas fa-truck-fast"></i> توصيل سريع لجميع مناطق ومحافظات المملكة</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-hand-holding-dollar"></i> الدفع عند الاستلام بكل أمان</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-box"></i> تغليف سري وآمن 100%</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-rotate"></i> استبدال سهل للتالف أو الخطأ</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+            </div>
+            <div class="ticker-group" aria-hidden="true">
+                <span><i class="fas fa-truck-fast"></i> توصيل سريع لجميع مناطق ومحافظات المملكة</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-hand-holding-dollar"></i> الدفع عند الاستلام بكل أمان</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-box"></i> تغليف سري وآمن 100%</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+                <span><i class="fas fa-rotate"></i> استبدال سهل للتالف أو الخطأ</span>
+                <span class="dot-sep" aria-hidden="true">✦</span>
+            </div>
         </div>
     </div>
 
@@ -135,6 +153,7 @@
             </div>
 
             <div class="hero-visual">
+                <div class="hero-ambient-glow" aria-hidden="true"></div>
                 <div class="hero-card-frame">
                     <img id="heroProductImg" src="image/image-1.jpeg" alt="منتجات متجر السعادة الصحية"
                         class="hero-product-img">
@@ -154,6 +173,13 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <!-- Sculpted Wave Divider into Body -->
+        <div class="hero-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,36 C240,78 480,0 720,34 C960,68 1200,14 1440,38 L1440,72 L0,72 Z" fill="#ffffff" />
+            </svg>
         </div>
     </header>
 
@@ -1267,6 +1293,13 @@
         </div>
     </section>
 
+    <!-- Sculpted Wave Transition into Dark Footer -->
+    <div class="footer-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,26 C260,64 520,0 780,32 C1040,62 1260,10 1440,28 L1440,64 L0,64 Z" fill="#05120e" />
+        </svg>
+    </div>
+
     <!-- Modern Multi-Column Footer -->
     <footer class="site-footer">
         <div class="container">
@@ -1477,6 +1510,11 @@
             </div>
         </div>
     </div>
+
+    <!-- Floating Back To Top Button -->
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="script.js"></script>
 </body>

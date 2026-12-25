@@ -1661,3 +1661,52 @@ function selectProduct(type) {
 renderCart();
 syncWhatsAppLinks();
 applyAdLandingTargeting();
+
+// Scroll Reading Progress Bar
+const scrollProgressBar = document.getElementById('scrollProgressBar');
+if (scrollProgressBar) {
+    const updateProgress = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        scrollProgressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+}
+
+// Floating Back-to-Top Button
+const backToTopBtn = document.getElementById('backToTopBtn');
+if (backToTopBtn) {
+    const toggleBackToTop = () => {
+        backToTopBtn.classList.toggle('visible', window.scrollY > 520);
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+// Active Section Scroll-Spy for Navbar Links
+const spyLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+const spyTargets = spyLinks
+    .map(link => {
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id === 'orderFormCard' ? 'contact' : id);
+        return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+
+if (spyTargets.length > 0) {
+    const updateActiveNav = () => {
+        const marker = window.scrollY + 180;
+        let current = spyTargets[0];
+        for (const item of spyTargets) {
+            if (item.target.offsetTop <= marker) current = item;
+        }
+        spyLinks.forEach(l => l.classList.remove('active-link'));
+        current?.link.classList.add('active-link');
+    };
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+}
