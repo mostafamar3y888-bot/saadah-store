@@ -449,7 +449,8 @@ function applyAdLandingTargeting() {
     };
     const targetId = aliasMap[rawTarget];
     if (!targetId || !PRODUCTS[targetId]) {
-        trackEvent('ViewContent', { ids: ['basic'], name: PRODUCTS.basic.name, value: PRODUCTS.basic.tiers[2].price });
+        lastViewedProductId = 'advanced';
+        trackEvent('ViewContent', { ids: ['advanced'], name: PRODUCTS.advanced.name, value: PRODUCTS.advanced.tiers[2].price });
         return;
     }
 
@@ -479,6 +480,10 @@ function applyAdLandingTargeting() {
     if (heroCta) {
         heroCta.innerHTML = `<i class="fas fa-bolt"></i> اطلب ${escapeHTML(product.name)} الحين`;
         heroCta.dataset.adOrderProduct = targetId;
+    }
+    const heroOrderBundleBtn = document.getElementById('heroOrderBundleBtn');
+    if (heroOrderBundleBtn) {
+        heroOrderBundleBtn.dataset.heroProduct = targetId;
     }
 
     // Move spotlight ring to the targeted card and place it first visually
@@ -529,6 +534,19 @@ if (heroPrimaryCta) {
             addToCart(adProductId, 2, { goToCheckout: true });
         } else {
             document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
+
+// Secondary Hero Button: Add the exact Hero bundle directly to cart & jump straight to the order form
+const heroOrderBundleBtn = document.getElementById('heroOrderBundleBtn');
+if (heroOrderBundleBtn) {
+    heroOrderBundleBtn.addEventListener('click', () => {
+        const productId = heroOrderBundleBtn.dataset.heroProduct || 'advanced';
+        if (PRODUCTS[productId]) {
+            addToCart(productId, selectedTiers[productId] || 2, { goToCheckout: true });
+        } else {
+            scrollToCheckout();
         }
     });
 }
@@ -1123,6 +1141,56 @@ function renderCart() {
         }
     }
 
+    // Move quick-add dropdown below the submit button when cart already has items
+    if (leadForm) {
+        leadForm.classList.toggle('has-items', cart.length > 0);
+    }
+
+    // Synced compact summary INSIDE #orderFormCard for mobile/tablet
+    const mobileInlineSummary = document.getElementById('mobileInlineSummary');
+    if (mobileInlineSummary) {
+        if (cart.length === 0) {
+            mobileInlineSummary.innerHTML = `
+                <div class="mis-head">
+                    <span><i class="fas fa-shopping-bag"></i> سلتك فاضية</span>
+                    <a href="#offers" class="mis-add-link">تصفّح العروض</a>
+                </div>
+                <div class="mis-empty">اختر عرضك من القائمة تحت أو من قسم العروض</div>
+            `;
+        } else {
+            mobileInlineSummary.innerHTML = `
+                <div class="mis-head">
+                    <span><i class="fas fa-shopping-bag"></i> طلبك الحالي (${totalQty})</span>
+                    <a href="#offers" class="mis-add-link">+ أضف عرض</a>
+                </div>
+                ${cart.map(item => `
+                    <div class="mis-item">
+                        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
+                        <div class="mis-info">
+                            <strong>${escapeHTML(item.name)}</strong>
+                            <span>${escapeHTML(item.tierLabel)}</span>
+                            <div class="mis-actions">
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn" data-action="inc" data-key="${escapeHTML(item.key)}" aria-label="زيادة">+</button>
+                                    <span class="qty-value">${item.qty}</span>
+                                    <button type="button" class="qty-btn" data-action="dec" data-key="${escapeHTML(item.key)}" aria-label="نقص">-</button>
+                                </div>
+                                <button type="button" class="remove-item-btn" data-action="remove" data-key="${escapeHTML(item.key)}">
+                                    <i class="fas fa-trash-alt"></i> حذف
+                                </button>
+                            </div>
+                        </div>
+                        <span class="mis-price">${formatSAR(item.unitPrice * item.qty)}</span>
+                    </div>
+                `).join('')}
+                <div class="mis-total">
+                    <span>الإجمالي عند الاستلام:</span>
+                    <strong>${formatSAR(totalPrice)}</strong>
+                </div>
+            `;
+        }
+    }
+
     if (submitBtnText && submitOrderBtn && !submitOrderBtn.disabled) {
         submitBtnText.textContent = totalPrice > 0
             ? `أكّد طلبك الحين (${formatSAR(totalPrice)})`
@@ -1251,12 +1319,17 @@ function closeCartDrawer() {
 }
 
 function scrollToCheckout() {
-    const target = document.getElementById('orderFormCard') || document.getElementById('leadForm') || document.getElementById('contact');
-    if (target) {
-        const navHeight = (navbar ? navbar.offsetHeight : 74) + 16;
-        const targetTop = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-    }
+    const formCard = document.getElementById('orderFormCard') || document.getElementById('leadForm') || document.getElementById('contact');
+    if (!formCard) return;
+
+    // 1. Ensure overlays/scroll-locks are completely cleared first
+    document.body.classList.remove('drawer-open');
+
+    // 2. Make sure every reveal target is settled at final height/position
+    document.querySelectorAll('.guide-card, .product-card, .step-card, .review-card, .region-pill, .faq-item').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+    });
 
     if (cart.length > 0) {
         trackEvent('InitiateCheckout', {
@@ -1266,20 +1339,50 @@ function scrollToCheckout() {
         });
     }
 
-    setTimeout(() => {
-        if (target) {
-            target.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.35)';
+    // 3. Jump immediately & accurately straight to #orderFormCard on ALL browsers/WebViews
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+
+    const jumpToForm = () => {
+        const navHeight = (navbar ? navbar.offsetHeight : 66) + 10;
+        const targetTop = Math.max(0, formCard.getBoundingClientRect().top + window.scrollY - navHeight);
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo(0, targetTop);
+    };
+
+    requestAnimationFrame(() => {
+        jumpToForm();
+
+        // Re-align after layout/fonts/images settle so landing spot is ALWAYS exact
+        setTimeout(() => {
+            const navHeight = (navbar ? navbar.offsetHeight : 66) + 10;
+            if (Math.abs(formCard.getBoundingClientRect().top - navHeight) > 8) {
+                jumpToForm();
+            }
+        }, 180);
+
+        setTimeout(() => {
+            const navHeight = (navbar ? navbar.offsetHeight : 66) + 10;
+            if (Math.abs(formCard.getBoundingClientRect().top - navHeight) > 8) {
+                jumpToForm();
+            }
+            html.style.scrollBehavior = prevBehavior;
+
+            formCard.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.38)';
             setTimeout(() => {
-                target.style.boxShadow = '';
-            }, 1300);
-        }
-        const firstEmptyField = cart.length === 0
-            ? document.getElementById('quickProductSelect')
-            : document.getElementById('name');
-        if (firstEmptyField && !firstEmptyField.value.trim()) {
-            firstEmptyField.focus({ preventScroll: true });
-        }
-    }, 650);
+                formCard.style.boxShadow = '';
+            }, 1200);
+
+            if (window.innerWidth > 1024) {
+                const firstEmptyField = cart.length === 0
+                    ? document.getElementById('quickProductSelect')
+                    : document.getElementById('name');
+                if (firstEmptyField && !firstEmptyField.value.trim()) {
+                    firstEmptyField.focus({ preventScroll: true });
+                }
+            }
+        }, 450);
+    });
 }
 
 function openOrderModal(refCode, detailsHTML, waMessage) {

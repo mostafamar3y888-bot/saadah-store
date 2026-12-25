@@ -2383,9 +2383,25 @@ a {
         margin-right: auto;
     }
 
-    /* Put the order form immediately first on tablet/mobile */
+    /* Tablet & Mobile: Form FIRST (with compact summary INSIDE top of form card) */
+    .contact-info {
+        order: 1;
+    }
+
+    .checkout-summary-box {
+        display: none;
+    }
+
     .contact-form {
         order: -1;
+    }
+
+    .checkout-benefits {
+        margin-bottom: 0;
+    }
+
+    .mobile-inline-summary {
+        display: block;
     }
 
     .hero-card-frame {
@@ -3518,7 +3534,7 @@ body.has-cart-bar .back-to-top-btn {
 /* H. Refined Subtle Ambient Background on Shipping & Contact */
 .contact-section {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
 }
 
 .contact-section::before {
@@ -3763,7 +3779,275 @@ body.has-cart-bar .back-to-top-btn {
     transition-delay: 0ms;
 }
 
+/* Compact inline summary INSIDE #orderFormCard (visible on mobile/tablet <= 1024px) */
+.mobile-inline-summary {
+    display: block;
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f4f8f6 0%, #fbf7ed 100%);
+    border: 1.5px solid rgba(200, 162, 75, 0.45);
+}
+
+@media (min-width: 1025px) {
+    .mobile-inline-summary {
+        display: none;
+    }
+}
+
+.mis-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed rgba(200, 162, 75, 0.4);
+}
+
+.mis-head i {
+    color: var(--emerald);
+    margin-left: 5px;
+}
+
+.mis-add-link {
+    font-size: 0.8rem;
+    color: var(--emerald);
+    font-weight: 700;
+}
+
+.mis-empty {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 6px 4px;
+}
+
+.mis-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(228, 225, 215, 0.7);
+}
+
+.mis-item:last-of-type {
+    border-bottom: none;
+}
+
+.mis-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.mis-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mis-info strong {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.25;
+    color: var(--ink);
+}
+
+.mis-info span {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.mis-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.mis-actions .qty-control {
+    background: #fff;
+    border-color: rgba(6, 78, 59, 0.3);
+}
+
+.mis-actions .qty-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+}
+
+.mis-actions .qty-value {
+    min-width: 22px;
+    font-size: 0.85rem;
+}
+
+.mis-actions .remove-item-btn {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.mis-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--emerald-royal);
+    white-space: nowrap;
+}
+
+.mis-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1.5px solid rgba(200, 162, 75, 0.35);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.mis-total strong {
+    color: var(--emerald-royal);
+    font-size: 1.08rem;
+}
+
+/* Keep form fields at the very top when cart already has items */
+#leadForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#leadForm.has-items #quickSelectGroup {
+    order: 20;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-strong);
+    margin-bottom: 0;
+}
+
+/* Checkout Summary Priority (Above benefits on Desktop) */
+@media (min-width: 1025px) {
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .checkout-summary-box {
+        order: -1;
+    }
+}
+
+.checkout-summary-box {
+    border: 1.5px solid rgba(200, 162, 75, 0.45);
+    box-shadow: 0 18px 36px -20px rgba(7, 25, 20, 0.16);
+    scroll-margin-top: 90px;
+}
+
+.checkout-benefits {
+    margin-bottom: 0;
+}
+
+.summary-item .qty-control {
+    border-color: rgba(6, 78, 59, 0.28);
+    background: #ffffff;
+}
+
+.summary-item .qty-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.08rem;
+}
+
+.summary-item .qty-value {
+    min-width: 28px;
+    font-size: 0.94rem;
+}
+
+.summary-item .remove-item-btn {
+    margin-top: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.summary-item .remove-item-btn:hover {
+    background: #fee2e2;
+    text-decoration: none;
+}
+
 @media (max-width: 640px) {
+    .checkout-summary-box {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .summary-item {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+    .summary-item img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .summary-item-info {
+        flex: 1 1 calc(100% - 76px);
+    }
+
+    .summary-item-info strong {
+        font-size: 0.94rem;
+        line-height: 1.35;
+    }
+
+    .summary-item-controls {
+        width: 100%;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 6px;
+        border-top: 1px solid #f0eee7;
+    }
+
+    .summary-item-price {
+        font-size: 1rem;
+        color: var(--emerald-royal);
+    }
+
+    .summary-item .qty-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.15rem;
+    }
+
+    .summary-item .qty-value {
+        min-width: 32px;
+        font-size: 1rem;
+    }
+
+    .summary-total-bar {
+        font-size: 1rem;
+    }
+
+    .summary-total-bar span:last-child {
+        font-size: 1.22rem;
+    }
+
     .footer-wave {
         height: 36px;
     }
