@@ -22,6 +22,25 @@ const CONFIG = {
 // 2. Product Catalog (Prices, Contents, Usage)
 // ==========================================
 const PRODUCTS = {
+    rhino: {
+        id: 'rhino',
+        name: 'راينو جولد جيل (RHINO GOLD)',
+        sheetKey: 'RhinoGold',
+        badge: 'عرض خاص اليوم',
+        shortDesc: 'جيل مخصص للرجال (50 مل) يدعم أداءً أفضل، ثقة أكبر، ورضا أكثر بتركيبة سريعة الامتصاص وتغليف سري وآمن.',
+        image: 'image/rhino-gold.jpg',
+        contents: [
+            'عبوة راينو جولد جيل (RHINO GOLD) بحجم 50 مل بتغليف أصلي محكم',
+            'يدعم الأداء الأفضل والنشاط ويعزز الثقة والرضا',
+            'تغليف شحن سري وآمن لا يظهر محتوى الطلب أبداً'
+        ],
+        usage: 'للاستخدام الخارجي للبالغين فقط (+18) طبقاً للإرشادات المكتوبة على العبوة، ويُحفظ في مكان بارد وجاف بعيداً عن متناول الأطفال.',
+        tiers: {
+            1: { label: 'حبة وحدة', sheetLabel: '1 Pack', price: 119, qtyPacks: 1 },
+            2: { label: 'حبتين', sheetLabel: '2 Packs', price: 169, qtyPacks: 2 },
+            3: { label: '3 حبات', sheetLabel: '3 Packs', price: 199, qtyPacks: 3 }
+        }
+    },
     basic: {
         id: 'basic',
         name: 'المجموعة الأساسية — كريم CAIQING',
@@ -293,6 +312,7 @@ function firePurchaseOnce(refCode, payload) {
 const CART_STORAGE_KEY = 'saadah_store_cart_v2';
 
 const selectedTiers = {
+    rhino: 1,
     basic: 2,
     basic2: 2,
     special: 2,
@@ -301,10 +321,10 @@ const selectedTiers = {
     premium: 2
 };
 
-let activeShowcaseProductId = 'basic';
-let lastViewedProductId = 'basic';
-let qvProductId = 'basic';
-let qvSelectedTier = 2;
+let activeShowcaseProductId = 'rhino';
+let lastViewedProductId = 'rhino';
+let qvProductId = 'rhino';
+let qvSelectedTier = 1;
 let cart = loadCart();
 
 // ==========================================
@@ -440,6 +460,7 @@ function syncWhatsAppLinks() {
 function applyAdLandingTargeting() {
     const rawTarget = (ATTRIBUTION.landing_product || '').trim().toLowerCase();
     const aliasMap = {
+        rhino: 'rhino', rhinogold: 'rhino',
         basic: 'basic', typea: 'basic',
         basic2: 'basic2', typea2: 'basic2',
         special: 'special', typeimg5: 'special',
@@ -449,8 +470,8 @@ function applyAdLandingTargeting() {
     };
     const targetId = aliasMap[rawTarget];
     if (!targetId || !PRODUCTS[targetId]) {
-        lastViewedProductId = 'advanced';
-        trackEvent('ViewContent', { ids: ['advanced'], name: PRODUCTS.advanced.name, value: PRODUCTS.advanced.tiers[2].price });
+        lastViewedProductId = 'rhino';
+        trackEvent('ViewContent', { ids: ['rhino'], name: PRODUCTS.rhino.name, value: PRODUCTS.rhino.tiers[1].price });
         return;
     }
 
@@ -542,9 +563,9 @@ if (heroPrimaryCta) {
 const heroOrderBundleBtn = document.getElementById('heroOrderBundleBtn');
 if (heroOrderBundleBtn) {
     heroOrderBundleBtn.addEventListener('click', () => {
-        const productId = heroOrderBundleBtn.dataset.heroProduct || 'advanced';
+        const productId = heroOrderBundleBtn.dataset.heroProduct || 'rhino';
         if (PRODUCTS[productId]) {
-            addToCart(productId, selectedTiers[productId] || 2, { goToCheckout: true });
+            addToCart(productId, selectedTiers[productId] || 1, { goToCheckout: true });
         } else {
             scrollToCheckout();
         }

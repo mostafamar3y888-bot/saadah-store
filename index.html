@@ -119,7 +119,7 @@
                         شوف العروض والباقات
                         <i class="fas fa-arrow-left"></i>
                     </button>
-                    <button type="button" id="heroOrderBundleBtn" class="btn-outline btn-lg" data-hero-product="advanced">
+                    <button type="button" id="heroOrderBundleBtn" class="btn-outline btn-lg" data-hero-product="rhino">
                         <i class="fas fa-bolt"></i> اطلب هذه المجموعة الحين
                     </button>
                 </div>
@@ -155,7 +155,7 @@
             <div class="hero-visual">
                 <div class="hero-ambient-glow" aria-hidden="true"></div>
                 <div class="hero-card-frame">
-                    <img id="heroProductImg" src="image/image-3.jpeg" alt="المجموعة المتقدمة — تيتان جيل"
+                    <img id="heroProductImg" src="image/rhino-gold.jpg" alt="عرض خاص اليوم — راينو جولد جيل (RHINO GOLD)"
                         class="hero-product-img">
                     <div class="hero-float-card card-top">
                         <div class="float-icon emerald"><i class="fas fa-shield-halved"></i></div>
@@ -167,8 +167,8 @@
                     <div class="hero-float-card card-bottom">
                         <div class="float-icon sky"><i class="fas fa-truck-fast"></i></div>
                         <div>
-                            <strong id="heroFloatTitle">تيتان جيل — باقة حبتين: 175 ريال</strong>
-                            <span id="heroFloatSub">وفّر 65 ريال وتوصيل لكل المملكة</span>
+                            <strong id="heroFloatTitle">راينو جولد جيل — 119 ريال</strong>
+                            <span id="heroFloatSub">عرض خاص اليوم • وتوصيل لكل المملكة</span>
                         </div>
                     </div>
                 </div>
@@ -223,11 +223,11 @@
             <div class="showcase-grid">
                 <div class="showcase-media-card">
                     <div class="showcase-stage">
-                        <img id="showcaseMainImg" src="image/image-1.jpeg" alt="معاينة المجموعة">
+                        <img id="showcaseMainImg" src="image/rhino-gold.jpg" alt="معاينة راينو جولد جيل">
                         <div class="showcase-overlay-info">
                             <span class="showcase-pill"><i class="fas fa-photo-film"></i> معاينة حقيقية للمنتج
                                 والتغليف</span>
-                            <h3 id="showcaseTitle">المجموعة الأساسية — كريم CAIQING</h3>
+                            <h3 id="showcaseTitle">عرض خاص اليوم — راينو جولد جيل</h3>
                         </div>
                         <button type="button" id="showcaseQuickViewBtn" class="showcase-play-btn"
                             aria-label="عرض تفاصيل المجموعة">
@@ -236,7 +236,11 @@
                         </button>
                     </div>
                     <div class="showcase-thumbs" id="showcaseThumbs" role="tablist" aria-label="صور المجموعات">
-                        <button type="button" class="thumb-btn active" data-product-id="basic"
+                        <button type="button" class="thumb-btn active" data-product-id="rhino"
+                            aria-label="راينو جولد جيل">
+                            <img src="image/rhino-gold.jpg" alt="راينو جولد جيل">
+                        </button>
+                        <button type="button" class="thumb-btn" data-product-id="basic"
                             aria-label="المجموعة الأساسية">
                             <img src="image/image-1.jpeg" alt="المجموعة الأساسية">
                         </button>
@@ -305,7 +309,14 @@
             </div>
 
             <div class="guide-grid">
-                <button type="button" class="guide-card featured" data-jump-product="basic">
+                <button type="button" class="guide-card featured" data-jump-product="rhino">
+                    <span class="guide-tag amber">عرض خاص اليوم</span>
+                    <strong>راينو جولد جيل (RHINO GOLD)</strong>
+                    <span class="guide-line">جيل مخصص للرجال (50 مل) لأداء أفضل، ثقة أكبر، ورضا أكثر بسعر خاص.</span>
+                    <span class="guide-price">يبدأ من 119 ريال <i class="fas fa-arrow-left"></i></span>
+                </button>
+
+                <button type="button" class="guide-card" data-jump-product="basic">
                     <span class="guide-tag">الأنسب للبداية</span>
                     <strong>كريم CAIQING — المجموعة الأساسية</strong>
                     <span class="guide-line">كريم عناية رجالية يساعد على تأخير القذف وإطالة المدة بقوام خفيف (50
@@ -364,7 +375,7 @@
             <!-- Filter Tabs -->
             <div class="filter-tabs" role="tablist" aria-label="تصفية العروض">
                 <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">كل
-                    العروض (6)</button>
+                    العروض (7)</button>
                 <button type="button" class="filter-tab" data-filter="bestseller" role="tab"
                     aria-selected="false">الأكثر طلباً</button>
                 <button type="button" class="filter-tab" data-filter="value" role="tab" aria-selected="false">أعلى
@@ -372,12 +383,81 @@
             </div>
 
             <div class="products-grid" id="productsGrid">
-                <!-- Card 1: Basic (Flagship Spotlight) -->
-                <article class="product-card spotlight-card" id="card-basic" data-product-id="basic"
+                <!-- Card 0: Rhino Gold (Flagship Hero Special Offer) -->
+                <article class="product-card spotlight-card" id="card-rhino" data-product-id="rhino"
                     data-category="bestseller">
-                    <div class="spotlight-ribbon"><i class="fas fa-crown"></i> الأكثر طلباً — الأنسب للبداية</div>
+                    <div class="spotlight-ribbon"><i class="fas fa-fire"></i> عرض خاص اليوم — راينو جولد الأصلي</div>
+                    <div class="product-media" data-quick-view="rhino" role="button" tabindex="0"
+                        aria-label="عرض تفاصيل راينو جولد جيل">
+                        <img src="image/rhino-gold.jpg" alt="راينو جولد جيل RHINO GOLD" decoding="async">
+                        <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span class="meta-rating"><i class="fas fa-star"></i> 5.0</span>
+                            <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
+                        </div>
+                        <h3>عرض خاص — راينو جولد جيل (RHINO GOLD)</h3>
+                        <p class="product-desc">جيل مخصص للرجال (50 مل) يدعم أداءً أفضل، ثقة أكبر، ورضا أكثر بتركيبة
+                            سريعة الامتصاص وتغليف سري وآمن.</p>
+
+                        <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة راينو جولد جيل">
+                            <button type="button" class="tier selected" data-tier="1">
+                                <span class="tier-top-pill">عرض اليوم</span>
+                                <span class="tier-main">
+                                    <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> حبة وحدة</span>
+                                    <span class="tier-unit">سعر الحبة: 119 ريال</span>
+                                </span>
+                                <span class="tier-pricing">
+                                    <span class="price">119 ريال</span>
+                                </span>
+                            </button>
+                            <button type="button" class="tier best-value" data-tier="2">
+                                <span class="tier-top-pill">اختيار الأغلب</span>
+                                <span class="tier-main">
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> حبتين <em>وفّر 69 ريال</em></span>
+                                    <span class="tier-unit">84.5 ريال للحبة بس</span>
+                                </span>
+                                <span class="tier-pricing">
+                                    <del>238 ريال</del>
+                                    <span class="price">169 ريال</span>
+                                </span>
+                            </button>
+                            <button type="button" class="tier" data-tier="3">
+                                <span class="tier-top-pill value-pill">أفضل قيمة</span>
+                                <span class="tier-main">
+                                    <span class="tier-label"><i class="far fa-circle tier-icon"></i> 3 حبات <em>وفّر 158 ريال</em></span>
+                                    <span class="tier-unit">66.3 ريال للحبة بس</span>
+                                </span>
+                                <span class="tier-pricing">
+                                    <del>357 ريال</del>
+                                    <span class="price">199 ريال</span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="card-cta-group">
+                            <button type="button" class="btn-primary full-width btn-add-cart" data-product-id="rhino">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                            <div class="card-sub-ctas">
+                                <button type="button" class="btn-quick-order" data-product-id="rhino">
+                                    <i class="fas fa-bolt"></i> اطلبها الحين
+                                </button>
+                                <button type="button" class="btn-details" data-quick-view="rhino">
+                                    <i class="fas fa-circle-info"></i> التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 1: Basic -->
+                <article class="product-card" id="card-basic" data-product-id="basic"
+                    data-category="bestseller">
                     <div class="product-media" data-quick-view="basic" role="button" tabindex="0"
                         aria-label="عرض تفاصيل المجموعة الأساسية">
+                        <span class="product-badge badge-emerald">الأكثر طلباً</span>
                         <img src="image/image-1.jpeg" alt="المجموعة الأساسية" decoding="async">
                         <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
                     </div>
@@ -1175,6 +1255,11 @@
                             <div class="quick-add-row">
                                 <select id="quickProductSelect">
                                     <option value="" disabled selected>-- اختار العرض اللي تبيه --</option>
+                                    <optgroup label="عرض خاص اليوم — راينو جولد جيل (119 ريال)">
+                                        <option value="rhino|1">حبة وحدة - 119 ريال</option>
+                                        <option value="rhino|2">حبتين (وفّر 69 ريال) - 169 ريال</option>
+                                        <option value="rhino|3">3 حبات (أفضل قيمة) - 199 ريال</option>
+                                    </optgroup>
                                     <optgroup label="المجموعة الأساسية — كريم CAIQING (تأخير القذف)">
                                         <option value="basic|1">حبة وحدة - 155 ريال</option>
                                         <option value="basic|2">حبتين (وفّر 121 ريال) - 189 ريال</option>
