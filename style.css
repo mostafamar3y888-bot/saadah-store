@@ -866,23 +866,9 @@ a {
     transform: scale(1.04);
 }
 
-/* Keep Rhino Gold poster fully visible without cropping flag or text */
-#heroProductImg[src*="rhino-gold"] {
-    object-fit: contain;
-    background: #071914;
-    aspect-ratio: 3 / 4;
-    max-height: 560px;
-}
-
-#card-rhino .product-media img,
-#showcaseMainImg[src*="rhino-gold"] {
-    object-fit: contain;
-    background: #071914;
-}
-
 .showcase-thumbs {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 8px;
     margin-top: 12px;
 }
@@ -3529,7 +3515,46 @@ a {
     z-index: 1100;
 }
 
+/* Checkout Coupon Box (synced from Firestore settings/content) */
+.coupon-checkout-box {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #f8faf9;
+    border: 1.5px dashed rgba(200, 162, 75, 0.55);
+}
+.coupon-checkout-box label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #064e3b;
+    margin-bottom: 8px;
+}
+.coupon-input-row {
+    display: flex;
+    gap: 8px;
+}
+.coupon-input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.coupon-feedback {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #047857;
+}
+.coupon-feedback.error { color: #dc2626; }
+
 .back-to-top-btn.visible {
+
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

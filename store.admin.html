@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة التحكم — متجر السعادة</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Cpath d='M18 42V28h8v14h-8zm10 0V18h8v24h-8zm10 0V24h8v18h-8z' fill='%23d4af5a'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Login / Access Gate (Firebase Auth: Username & Password) -->
+    <div id="authGate" class="auth-gate">
+        <div class="auth-glow" aria-hidden="true"></div>
+        <div class="auth-card">
+            <div class="auth-brand">
+                <span class="brand-mark"><i class="fas fa-heart-pulse"></i></span>
+                <div>
+                    <h1>لوحة تحكم <span>متجر السعادة</span></h1>
+                    <p>البيانات على Firebase • الصور على Supabase</p>
+                </div>
+            </div>
+
+            <div class="auth-cloud-pills">
+                <span id="authFbPill" class="cloud-pill warn"><i class="fas fa-fire"></i> Firebase: غير مهيأ</span>
+                <span id="authSbPill" class="cloud-pill warn"><i class="fas fa-image"></i> Supabase: غير مهيأ</span>
+            </div>
+
+            <form id="authForm" novalidate>
+                <div class="field">
+                    <label for="gateUsername">اسم المستخدم (Username)</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="gateUsername" placeholder="مثال: admin" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="gatePassword">كلمة السر (Password)</label>
+                    <div class="input-icon has-toggle">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="gatePassword" placeholder="أدخل كلمة السر" autocomplete="current-password" dir="ltr">
+                        <button type="button" class="toggle-pass-btn" data-toggle-pass="gatePassword" aria-label="إظهار أو إخفاء كلمة السر">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="remember-row">
+                    <input type="checkbox" id="rememberKey" checked>
+                    <span>تذكّر دخولي على هذا الجهاز</span>
+                </label>
+
+                <p id="authError" class="auth-error" hidden></p>
+
+                <button type="submit" id="authSubmitBtn" class="btn btn-gold full-width">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span>تسجيل الدخول</span>
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>أو</span></div>
+
+            <div class="auth-secondary-actions">
+                <button type="button" id="demoModeBtn" class="btn btn-outline-light full-width">
+                    <i class="fas fa-flask"></i>
+                    <span>تجربة الداشبورد ببيانات تجريبية (Demo)</span>
+                </button>
+                <button type="button" id="openQuickConfigBtn" class="btn btn-ghost-light full-width">
+                    <i class="fas fa-plug"></i>
+                    <span>إعداد مفاتيح Firebase و Supabase</span>
+                </button>
+            </div>
+
+            <p class="auth-note">
+                <i class="fas fa-shield-halved"></i>
+                اسم المستخدم يُحوّل تلقائياً لإيميل Firebase Auth (مثل: <code>admin</code> ← <code id="authDomainHint">admin@saadah.store</code>) ويمكنك أيضاً إدخال البريد الإلكتروني بالكامل.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard App -->
+    <div id="appShell" class="app-shell" hidden>
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="القائمة الجانبية">
+            <div class="sidebar-brand">
+                <span class="brand-mark"><i class="fas fa-heart-pulse"></i></span>
+                <div class="brand-text">
+                    <strong>متجر السعادة</strong>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button type="button" id="closeSidebarBtn" class="icon-btn sidebar-close" aria-label="إغلاق القائمة">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-view="overview">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>نظرة عامة</span>
+                </button>
+                <button type="button" class="nav-item" data-view="orders">
+                    <i class="fas fa-bag-shopping"></i>
+                    <span>إدارة الطلبات</span>
+                    <span id="sidebarNewBadge" class="nav-badge" hidden>0</span>
+                </button>
+                <button type="button" class="nav-item" data-view="ads">
+                    <i class="fas fa-bullseye"></i>
+                    <span>تحليلات الإعلانات</span>
+                </button>
+                <button type="button" class="nav-item" data-view="products">
+                    <i class="fas fa-box-open"></i>
+                    <span>المنتجات والباقات</span>
+                </button>
+                <button type="button" class="nav-item" data-view="hero">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>بانر الرئيسية (Hero)</span>
+                </button>
+                <button type="button" class="nav-item" data-view="content">
+                    <i class="fas fa-layer-group"></i>
+                    <span>المتجر والمحتوى</span>
+                </button>
+                <button type="button" class="nav-item" data-view="customers">
+                    <i class="fas fa-users"></i>
+                    <span>العملاء</span>
+                </button>
+                <button type="button" class="nav-item" data-view="settings">
+                    <i class="fas fa-gear"></i>
+                    <span>الإعدادات والربط</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div id="sidebarUserCard" class="sidebar-user-card">
+                    <span class="user-avatar"><i class="fas fa-user-shield"></i></span>
+                    <div class="user-meta">
+                        <strong id="sidebarUserName">المدير</strong>
+                        <span id="sidebarUserRole">Firebase Auth</span>
+                    </div>
+                </div>
+                <a href="index.html" target="_blank" rel="noopener" class="sidebar-store-link">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    <span>فتح صفحة المتجر</span>
+                </a>
+                <button type="button" id="logoutBtn" class="sidebar-logout-btn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="main-area">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-right">
+                    <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="فتح القائمة">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2 id="viewTitle">نظرة عامة</h2>
+                        <p id="syncStatusText" class="sync-status">
+                            <span class="status-dot"></span>
+                            <span>جاهز</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" id="soundToggleBtn" class="icon-btn" title="تفعيل أو كتم صوت الطلب الجديد" aria-label="صوت الإشعارات">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <span id="modePill" class="mode-pill">متصل بـ Firebase</span>
+                    <button type="button" id="refreshBtn" class="btn btn-soft">
+                        <i class="fas fa-rotate"></i>
+                        <span class="hide-sm">تحديث</span>
+                    </button>
+                    <button type="button" id="exportCsvBtn" class="btn btn-emerald">
+                        <i class="fas fa-file-csv"></i>
+                        <span class="hide-sm">تصدير CSV</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Demo Notice Banner -->
+            <div id="demoBanner" class="demo-banner" hidden>
+                <div>
+                    <i class="fas fa-circle-info"></i>
+                    <span>أنت تتصفح الآن <strong>بيانات تجريبية (Demo)</strong> — التعديلات تُحفظ مؤقتاً في المتصفح ولن تغيّر Firebase أو Supabase.</span>
+                </div>
+                <button type="button" id="switchToLiveBtn" class="btn btn-xs btn-gold">الدخول بـ Firebase</button>
+            </div>
+
+            <!-- Views Container -->
+            <main class="content">
+
+                <!-- 1. OVERVIEW VIEW -->
+                <section id="view-overview" class="view active">
+                    <!-- Feature 2: Global Date Range Filter -->
+                    <div class="date-filter-bar panel">
+                        <div class="date-pills" id="dateFilterPills" role="group" aria-label="تصفية حسب التاريخ">
+                            <button type="button" class="date-pill active" data-range="all">الكل</button>
+                            <button type="button" class="date-pill" data-range="today">اليوم</button>
+                            <button type="button" class="date-pill" data-range="yesterday">أمس</button>
+                            <button type="button" class="date-pill" data-range="7d">آخر 7 أيام</button>
+                            <button type="button" class="date-pill" data-range="30d">آخر 30 يوم</button>
+                            <button type="button" class="date-pill" data-range="custom">فترة مخصصة</button>
+                        </div>
+                        <div id="customDateRangeWrap" class="custom-date-wrap" hidden>
+                            <input type="date" id="dateFilterFrom" aria-label="من تاريخ">
+                            <span>إلى</span>
+                            <input type="date" id="dateFilterTo" aria-label="إلى تاريخ">
+                        </div>
+                        <span id="activeRangeLabel" class="muted-pill">كل الفترة</span>
+                    </div>
+
+                    <div class="kpi-grid" id="kpiGrid">
+                        <article class="kpi-card">
+                            <div class="kpi-icon indigo"><i class="fas fa-eye"></i></div>
+                            <div class="kpi-body">
+                                <span>زيارات الموقع</span>
+                                <strong id="kpiTotalVisits">0</strong>
+                                <small id="kpiVisitsHint">0 زائر فريد • 0 اليوم</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon rose"><i class="fas fa-percent"></i></div>
+                            <div class="kpi-body">
+                                <span>معدل التحويل (CR)</span>
+                                <strong id="kpiConversionRate">0%</strong>
+                                <small id="kpiConversionHint">من الزوار إلى طلبات</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon emerald"><i class="fas fa-receipt"></i></div>
+                            <div class="kpi-body">
+                                <span>إجمالي الطلبات</span>
+                                <strong id="kpiTotalOrders">0</strong>
+                                <small id="kpiOrdersHint">كل الطلبات المسجلة</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon gold"><i class="fas fa-sack-dollar"></i></div>
+                            <div class="kpi-body">
+                                <span>إجمالي الإيرادات</span>
+                                <strong id="kpiRevenue">0 ريال</strong>
+                                <small id="kpiRevenueHint">باستثناء الطلبات الملغية</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon amber"><i class="fas fa-bell"></i></div>
+                            <div class="kpi-body">
+                                <span>طلبات جديدة</span>
+                                <strong id="kpiNewOrders">0</strong>
+                                <small>بانتظار التواصل والتأكيد</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon teal"><i class="fas fa-circle-check"></i></div>
+                            <div class="kpi-body">
+                                <span>نسبة التأكيد والنجاح</span>
+                                <strong id="kpiConfirmRate">0%</strong>
+                                <small id="kpiConfirmedHint">مؤكد / قيد الشحن / مكتمل</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon slate"><i class="fas fa-chart-line"></i></div>
+                            <div class="kpi-body">
+                                <span>متوسط قيمة الطلب (AOV)</span>
+                                <strong id="kpiAov">0 ريال</strong>
+                                <small>لكل طلب غير ملغي</small>
+                            </div>
+                        </article>
+                        <article class="kpi-card">
+                            <div class="kpi-icon sky"><i class="fas fa-boxes-stacked"></i></div>
+                            <div class="kpi-body">
+                                <span>إجمالي الباقات</span>
+                                <strong id="kpiTotalQty">0</strong>
+                                <small>باقة تم طلبها</small>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="charts-grid">
+                        <article class="panel panel-wide">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>المبيعات والطلبات حسب اليوم</h3>
+                                    <p>تتبّع أداء المتجر وتدفّق الطلبات اليومية</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrap">
+                                <canvas id="dailyChart"></canvas>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>توزيع حالات الطلبات</h3>
+                                    <p>جديد / مؤكد / شحن / مكتمل / ملغي</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrap chart-wrap-sm">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>أداء مصادر الإعلانات (UTM)</h3>
+                                    <p>عدد الطلبات من كل منصة</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrap chart-wrap-sm">
+                                <canvas id="sourceChart"></canvas>
+                            </div>
+                        </article>
+
+                        <article class="panel panel-wide">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>أكثر المناطق طلباً في المملكة</h3>
+                                    <p>ترتيب المناطق حسب عدد الطلبات</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrap chart-wrap-sm">
+                                <canvas id="regionChart"></canvas>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h3>أحدث الطلبات</h3>
+                                <p>آخر 6 طلبات وصلت للمتجر مع تغيير حالة فوري (تحديث لحظي من Firestore)</p>
+                            </div>
+                            <button type="button" class="btn btn-soft btn-sm" data-goto-view="orders">عرض كل الطلبات <i class="fas fa-arrow-left"></i></button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>العميل</th>
+                                        <th>المدينة</th>
+                                        <th>المنتج</th>
+                                        <th>الإجمالي</th>
+                                        <th>المصدر</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 2. ORDERS MANAGEMENT VIEW -->
+                <section id="view-orders" class="view">
+                    <article class="panel">
+                        <div class="filters-bar">
+                            <div class="search-field">
+                                <i class="fas fa-magnifying-glass"></i>
+                                <input type="search" id="orderSearch" placeholder="ابحث بالاسم، الجوال، رقم الطلب، المدينة، أو المنتج...">
+                            </div>
+
+                            <select id="filterStatus">
+                                <option value="">كل الحالات</option>
+                                <option value="جديد">جديد</option>
+                                <option value="مؤكد">مؤكد</option>
+                                <option value="قيد الشحن">قيد الشحن</option>
+                                <option value="مكتمل">مكتمل</option>
+                                <option value="ملغي">ملغي</option>
+                            </select>
+
+                            <select id="filterSource">
+                                <option value="">كل المصادر</option>
+                            </select>
+
+                            <select id="filterRegion">
+                                <option value="">كل المناطق</option>
+                            </select>
+
+                            <button type="button" id="clearFiltersBtn" class="btn btn-soft btn-sm">
+                                <i class="fas fa-xmark"></i> مسح الفلاتر
+                            </button>
+                        </div>
+
+                        <div class="table-meta-bar">
+                            <span id="ordersResultCount">عرض 0 طلب</span>
+                            <span id="ordersResultRevenue">الإجمالي: 0 ريال</span>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>التاريخ</th>
+                                        <th>العميل</th>
+                                        <th>الجوال</th>
+                                        <th>المنطقة / المدينة</th>
+                                        <th>المنتجات</th>
+                                        <th>الإجمالي</th>
+                                        <th>المصدر</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allOrdersBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="ordersEmptyState" class="empty-state" hidden>
+                            <i class="fas fa-inbox"></i>
+                            <h4>لا توجد طلبات مطابقة</h4>
+                            <p>جرّب تعديل البحث أو إزالة الفلاتر.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 3. CPA & UTM ADS ANALYTICS VIEW -->
+                <section id="view-ads" class="view">
+                    <div class="ads-top-grid">
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-calculator"></i> حاسبة الـ CPA وصافي الربح</h3>
+                                    <p>احسب ربحك الحقيقي من إعلانات TikTok / Snap / Meta</p>
+                                </div>
+                            </div>
+                            <div class="calc-grid">
+                                <div class="field">
+                                    <label for="calcAdSpend">إجمالي صرف الإعلانات (ريال)</label>
+                                    <input type="number" id="calcAdSpend" min="0" value="1500" step="10">
+                                </div>
+                                <div class="field">
+                                    <label for="calcUnitCost">تكلفة المنتج + التغليف للطلب (ريال)</label>
+                                    <input type="number" id="calcUnitCost" min="0" value="45" step="1">
+                                </div>
+                                <div class="field">
+                                    <label for="calcShippingCost">تكلفة الشحن للطلب (ريال)</label>
+                                    <input type="number" id="calcShippingCost" min="0" value="25" step="1">
+                                </div>
+                                <div class="field">
+                                    <label for="calcScope">الاحتساب على</label>
+                                    <select id="calcScope">
+                                        <option value="active">الطلبات غير الملغية</option>
+                                        <option value="confirmed">المؤكدة + الشحن + المكتملة فقط</option>
+                                        <option value="completed">المكتملة فقط</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="calc-results">
+                                <div class="calc-stat">
+                                    <span>سعر الطلب (CPA)</span>
+                                    <strong id="resCpa">0 ريال</strong>
+                                </div>
+                                <div class="calc-stat">
+                                    <span>العائد الإعلاني (ROAS)</span>
+                                    <strong id="resRoas">0.00x</strong>
+                                </div>
+                                <div class="calc-stat">
+                                    <span>صافي الربح التقديري</span>
+                                    <strong id="resProfit">0 ريال</strong>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-link"></i> مولّد روابط الإعلانات (UTM Builder)</h3>
+                                    <p>اصنع رابط جاهز لـ TikTok / Snapchat / Meta</p>
+                                </div>
+                            </div>
+                            <div class="calc-grid">
+                                <div class="field">
+                                    <label for="utmBaseUrl">رابط المتجر</label>
+                                    <input type="url" id="utmBaseUrl" value="https://saadah-store.vercel.app/">
+                                </div>
+                                <div class="field">
+                                    <label for="utmProduct">المنتج المستهدف</label>
+                                    <select id="utmProduct"></select>
+                                </div>
+                                <div class="field">
+                                    <label for="utmSource">المنصة</label>
+                                    <select id="utmSource">
+                                        <option value="tiktok">tiktok</option>
+                                        <option value="snapchat">snapchat</option>
+                                        <option value="meta">meta</option>
+                                        <option value="instagram">instagram</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="utmCampaign">اسم الحملة</label>
+                                    <input type="text" id="utmCampaign" value="ksa_offer_1" placeholder="مثلاً: riyadh_video_1">
+                                </div>
+                            </div>
+                            <div class="utm-output">
+                                <input type="text" id="utmResultUrl" readonly dir="ltr">
+                                <button type="button" id="copyUtmBtn" class="btn btn-gold"><i class="fas fa-copy"></i> نسخ</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h3>أداء المصادر والحملات (UTM + معدل التحويل CR)</h3>
+                                <p>مقارنة الزيارات والطلبات ومعدل التحويل ونسبة التأكيد والإيرادات لكل منصة وحملة</p>
+                            </div>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>المصدر (Source)</th>
+                                        <th>الحملة (Campaign)</th>
+                                        <th>الزيارات</th>
+                                        <th>الطلبات</th>
+                                        <th>معدل التحويل (CR)</th>
+                                        <th>المؤكد/المكتمل</th>
+                                        <th>الملغي</th>
+                                        <th>نسبة التأكيد</th>
+                                        <th>الإيرادات</th>
+                                        <th>متوسط الطلب</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="utmTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- Feature 3: Top Viewed Products from Visits -->
+                    <article class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h3><i class="fas fa-fire"></i> أكثر المنتجات مشاهدة (من الزيارات)</h3>
+                                <p>المنتجات اللي جابت أعلى عدد زيارات من روابط الإعلانات وصفحة الهبوط</p>
+                            </div>
+                        </div>
+                        <div id="topViewedProductsList" class="top-viewed-grid"></div>
+                    </article>
+                </section>
+
+                <!-- 4. PRODUCTS MANAGEMENT VIEW (Firestore Data + Supabase Images) -->
+                <section id="view-products" class="view">
+                    <article class="panel products-toolbar">
+                        <div class="toolbar-info">
+                            <h3><i class="fas fa-box-open"></i> إدارة المنتجات والباقات</h3>
+                            <p>البيانات تُحفظ في <strong>Firebase Firestore</strong>، والصور تُرفع مباشرة على <strong>Supabase Storage</strong>.</p>
+                        </div>
+                        <div class="toolbar-actions">
+                            <span id="productsSbStatus" class="muted-pill"><i class="fas fa-image"></i> Supabase: غير مهيأ</span>
+                            <button type="button" id="seedProductsBtn" class="btn btn-soft btn-sm">
+                                <i class="fas fa-cloud-arrow-up"></i>
+                                <span>رفع الافتراضية (6)</span>
+                            </button>
+                            <button type="button" id="addProductBtn" class="btn btn-gold btn-sm">
+                                <i class="fas fa-plus"></i>
+                                <span>إضافة منتج جديد</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <div id="productsDashboardGrid" class="products-dash-grid"></div>
+                    <div id="productsEmptyState" class="panel empty-state" hidden>
+                        <i class="fas fa-box-open"></i>
+                        <h4>لا توجد منتجات في Firestore بعد</h4>
+                        <p>اضغط <strong>رفع الافتراضية (6)</strong> لاستيراد منتجات المتجر الحالية أو <strong>إضافة منتج جديد</strong>.</p>
+                    </div>
+                </section>
+
+                <!-- 4B. HERO BANNER & DIRECT ORDER BUTTON VIEW -->
+                <section id="view-hero" class="view">
+                    <div class="hero-editor-grid">
+                        <!-- Editor Form -->
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-wand-magic-sparkles"></i> إعدادات قسم الهيرو والطلب المباشر</h3>
+                                    <p>اختار المنتج والباقة والصورة — الزر في الصفحة الرئيسية هيضيف نفس المنتج وينزّل العميل للفورم مباشرة.</p>
+                                </div>
+                            </div>
+
+                            <form id="heroConfigForm" class="settings-form">
+                                <div class="calc-grid">
+                                    <div class="field">
+                                        <label for="heroCfgProduct">المنتج المربوط بالهيرو والزر</label>
+                                        <select id="heroCfgProduct" required></select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="heroCfgTier">الباقة التي تُضاف للسلة مباشرة</label>
+                                        <select id="heroCfgTier">
+                                            <option value="1">باقة 1</option>
+                                            <option value="2" selected>باقة 2 (الأكثر طلباً)</option>
+                                            <option value="3">باقة 3 (أفضل قيمة)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="heroCfgBtnText">نص زر الطلب المباشر</label>
+                                    <input type="text" id="heroCfgBtnText" placeholder="اطلب هذه المجموعة الحين" value="اطلب هذه المجموعة الحين">
+                                </div>
+
+                                <!-- Hero Image Source (Product image OR custom Supabase upload) -->
+                                <div class="hero-img-source-box">
+                                    <label class="box-title-label">صورة الهيرو</label>
+                                    <div class="hero-img-mode-row">
+                                        <label class="radio-pill">
+                                            <input type="radio" name="heroImgMode" value="product" checked>
+                                            <span>استخدام صورة المنتج تلقائياً</span>
+                                        </label>
+                                        <label class="radio-pill">
+                                            <input type="radio" name="heroImgMode" value="custom">
+                                            <span>رفع صورة مخصصة على Supabase</span>
+                                        </label>
+                                    </div>
+
+                                    <div id="heroCustomUploadArea" class="img-uploader-wrap" style="margin-top:12px;margin-bottom:0;" hidden>
+                                        <div id="heroDropZone" class="img-drop-zone" role="button" tabindex="0">
+                                            <img id="heroUploadPreview" src="" alt="معاينة صورة الهيرو" hidden>
+                                            <div id="heroDropPlaceholder" class="drop-placeholder">
+                                                <i class="fas fa-cloud-arrow-up"></i>
+                                                <strong>اسحب صورة الهيرو أو اضغط للاختيار</strong>
+                                                <span>PNG, JPG, WebP — حد أقصى 5MB</span>
+                                            </div>
+                                            <input type="file" id="heroImageFile" accept="image/*" hidden>
+                                        </div>
+                                        <div class="img-upload-meta">
+                                            <div class="field" style="margin-bottom:8px;">
+                                                <label for="heroCustomImageUrl">رابط الصورة المخصصة</label>
+                                                <input type="text" id="heroCustomImageUrl" dir="ltr" placeholder="https://...supabase.co/storage/v1/object/public/products/...">
+                                            </div>
+                                            <div id="heroUploadStatus" class="upload-status-text" hidden></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="calc-grid">
+                                    <div class="field">
+                                        <label for="heroCfgFloatTitle">عنوان البطاقة السفلية (اختياري — اتركه فارغ للتلقائي)</label>
+                                        <input type="text" id="heroCfgFloatTitle" placeholder="تلقائي: اسم المنتج — الباقة: السعر">
+                                    </div>
+                                    <div class="field">
+                                        <label for="heroCfgFloatSub">سطر التوفير السفلي (اختياري — اتركه فارغ للتلقائي)</label>
+                                        <input type="text" id="heroCfgFloatSub" placeholder="تلقائي: وفّر XX ريال وتوصيل لكل المملكة">
+                                    </div>
+                                </div>
+
+                                <div class="calc-grid">
+                                    <div class="field">
+                                        <label for="heroCfgTopTitle">عنوان الشارة العلوية</label>
+                                        <input type="text" id="heroCfgTopTitle" value="تغليف سري ومحكم" placeholder="تغليف سري ومحكم">
+                                    </div>
+                                    <div class="field">
+                                        <label for="heroCfgTopSub">وصف الشارة العلوية</label>
+                                        <input type="text" id="heroCfgTopSub" value="خصوصية وأمان تام" placeholder="خصوصية وأمان تام">
+                                    </div>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button type="submit" id="saveHeroBtn" class="btn btn-gold">
+                                        <i class="fas fa-floppy-disk"></i> حفظ وتحديث الهيرو بالمتجر
+                                    </button>
+                                    <button type="button" id="heroAutoFillBtn" class="btn btn-soft">
+                                        <i class="fas fa-rotate"></i> ملء تلقائي من المنتج
+                                    </button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Live Mini Preview -->
+                        <article class="panel hero-preview-panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-eye"></i> معاينة مباشرة للهيرو</h3>
+                                    <p>الشكل اللي هيشوفه العميل أول ما يفتح المتجر</p>
+                                </div>
+                            </div>
+
+                            <div class="hero-live-preview">
+                                <div class="hero-prev-frame">
+                                    <img id="prevHeroImg" src="image/image-3.jpeg" alt="معاينة الهيرو">
+                                    <div class="hero-prev-chip top">
+                                        <span class="chip-ico emerald"><i class="fas fa-shield-halved"></i></span>
+                                        <div>
+                                            <strong id="prevHeroTopTitle">تغليف سري ومحكم</strong>
+                                            <span id="prevHeroTopSub">خصوصية وأمان تام</span>
+                                        </div>
+                                    </div>
+                                    <div class="hero-prev-chip bottom">
+                                        <span class="chip-ico sky"><i class="fas fa-truck-fast"></i></span>
+                                        <div>
+                                            <strong id="prevHeroFloatTitle">تيتان جيل — باقة حبتين: 175 ريال</strong>
+                                            <span id="prevHeroFloatSub">وفّر 65 ريال وتوصيل لكل المملكة</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hero-prev-cta-box">
+                                    <span class="prev-cta-label">الزر المربوط بالصورة:</span>
+                                    <div class="prev-hero-btn">
+                                        <i class="fas fa-bolt"></i>
+                                        <span id="prevHeroBtnText">اطلب هذه المجموعة الحين</span>
+                                    </div>
+                                    <p id="prevHeroBindingInfo" class="prev-binding-info">
+                                        عند الضغط: يُضاف <strong>advanced</strong> (باقة 2) للسلة وينزل العميل للفورم فوراً.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4C. STORE CONTENT VIEW (Features 6 & 7: Announcement Bar, Coupons, Reviews, FAQ) -->
+                <section id="view-content" class="view">
+                    <div class="content-mgmt-grid">
+                        <!-- Announcement Ticker Bar -->
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-bullhorn"></i> شريط الإعلان العلوي بالمتجر</h3>
+                                    <p>اكتب كل جملة في سطر منفصل لتظهر في الشريط المتحرك أعلى المتجر</p>
+                                </div>
+                            </div>
+                            <form id="tickerForm" class="settings-form">
+                                <label class="remember-row">
+                                    <input type="checkbox" id="tickerEnabled" checked>
+                                    <span>تفعيل شريط الإعلان العلوي</span>
+                                </label>
+                                <div class="field">
+                                    <label for="tickerLinesInput">رسائل الشريط (سطر لكل رسالة)</label>
+                                    <textarea id="tickerLinesInput" rows="4" placeholder="توصيل سريع لجميع مناطق ومحافظات المملكة&#10;الدفع عند الاستلام بكل أمان&#10;تغليف سري وآمن 100%"></textarea>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="submit" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ الشريط</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Discount Coupons -->
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-ticket"></i> أكواد الخصم (Coupons)</h3>
+                                    <p>أضف كود خصم يظهر في فورم الطلب ويخصم من الإجمالي تلقائياً</p>
+                                </div>
+                            </div>
+                            <form id="couponForm" class="coupon-add-form">
+                                <input type="text" id="couponCodeInput" dir="ltr" placeholder="كود مثل: SAVE15" required>
+                                <select id="couponTypeInput">
+                                    <option value="percent">نسبة %</option>
+                                    <option value="fixed">مبلغ ثابت (ريال)</option>
+                                </select>
+                                <input type="number" id="couponValueInput" min="1" step="1" placeholder="القيمة" required>
+                                <button type="submit" class="btn btn-emerald btn-sm"><i class="fas fa-plus"></i> إضافة</button>
+                            </form>
+                            <div id="couponsList" class="cms-list"></div>
+                        </article>
+
+                        <!-- Customer Reviews Management -->
+                        <article class="panel panel-span-2">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-star"></i> آراء وتقييمات العملاء (مع رفع صورة على Supabase)</h3>
+                                    <p>لو أضفت تقييمات هنا هتستبدل الافتراضية تلقائياً في صفحة المتجر</p>
+                                </div>
+                            </div>
+                            <form id="reviewForm" class="cms-form-grid">
+                                <div class="field"><label for="revNameInput">اسم العميل</label><input type="text" id="revNameInput" placeholder="مثلاً: فهد العتيبي" required></div>
+                                <div class="field"><label for="revCityInput">المدينة / المنتج</label><input type="text" id="revCityInput" placeholder="مثلاً: الرياض • تيتان جيل" required></div>
+                                <div class="field">
+                                    <label for="revRatingInput">التقييم</label>
+                                    <select id="revRatingInput">
+                                        <option value="5" selected>5 نجوم</option>
+                                        <option value="4">4 نجوم</option>
+                                        <option value="3">3 نجوم</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="revImageFile">صورة التقييم (اختياري — تُرفع على Supabase)</label>
+                                    <input type="file" id="revImageFile" accept="image/*">
+                                </div>
+                                <div class="field field-full">
+                                    <label for="revTextInput">نص رأي العميل</label>
+                                    <textarea id="revTextInput" rows="2" placeholder="التوصيل سريع والتغليف سري..." required></textarea>
+                                </div>
+                                <div class="field-full settings-actions">
+                                    <button type="submit" id="addReviewBtn" class="btn btn-gold btn-sm"><i class="fas fa-plus"></i> إضافة التقييم وحفظ</button>
+                                </div>
+                            </form>
+                            <div id="reviewsCmsList" class="cms-cards-grid"></div>
+                        </article>
+
+                        <!-- FAQ Management -->
+                        <article class="panel panel-span-2">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-circle-question"></i> الأسئلة الشائعة (FAQ)</h3>
+                                    <p>إضافة أو حذف الأسئلة الشائعة التي تظهر للعملاء قبل الطلب</p>
+                                </div>
+                            </div>
+                            <form id="faqForm" class="cms-form-grid">
+                                <div class="field field-full"><label for="faqQuestionInput">السؤال</label><input type="text" id="faqQuestionInput" placeholder="مثلاً: كم مدة التوصيل؟" required></div>
+                                <div class="field field-full"><label for="faqAnswerInput">الإجابة</label><textarea id="faqAnswerInput" rows="2" placeholder="التوصيل خلال 2 إلى 4 أيام عمل..." required></textarea></div>
+                                <div class="field-full settings-actions">
+                                    <button type="submit" class="btn btn-emerald btn-sm"><i class="fas fa-plus"></i> إضافة السؤال وحفظ</button>
+                                </div>
+                            </form>
+                            <div id="faqsCmsList" class="cms-list"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. CUSTOMERS VIEW -->
+                <section id="view-customers" class="view">
+                    <article class="panel">
+                        <div class="filters-bar">
+                            <div class="search-field">
+                                <i class="fas fa-magnifying-glass"></i>
+                                <input type="search" id="customerSearch" placeholder="ابحث باسم العميل، الجوال، أو المدينة...">
+                            </div>
+                            <span id="customersCountText" class="muted-pill">0 عميل</span>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>العميل</th>
+                                        <th>رقم الجوال</th>
+                                        <th>المنطقة / المدينة</th>
+                                        <th>عدد الطلبات</th>
+                                        <th>إجمالي الإنفاق</th>
+                                        <th>آخر طلب</th>
+                                        <th>تواصل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 6. SETTINGS VIEW -->
+                <section id="view-settings" class="view">
+                    <div class="settings-grid">
+                        <!-- Store & Optional Google Sheets Backup -->
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-store"></i> إعدادات المتجر والنسخة الاحتياطية</h3>
+                                    <p>رقم واتساب المتجر + ربط Google Sheets كنسخة احتياطية اختيارية</p>
+                                </div>
+                            </div>
+                            <form id="settingsForm" class="settings-form">
+                                <div class="field">
+                                    <label for="cfgWhatsapp">رقم واتساب المتجر (بصيغة 9665xxxxxxxx)</label>
+                                    <input type="text" id="cfgWhatsapp" dir="ltr" placeholder="966500000000">
+                                </div>
+                                <div class="field">
+                                    <label for="cfgScriptUrl">رابط Google Apps Script (نسخة احتياطية اختيارية)</label>
+                                    <input type="url" id="cfgScriptUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+                                </div>
+                                <label class="remember-row">
+                                    <input type="checkbox" id="cfgSheetsBackup">
+                                    <span>إرسال نسخة احتياطية من كل طلب جديد إلى Google Sheets</span>
+                                </label>
+                                <div class="settings-actions">
+                                    <button type="submit" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ في Firebase</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Feature 1 & 5: Ad Pixels & Notifications Card -->
+                        <article class="panel panel-span-2">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-bullhorn"></i> بكسلات الإعلانات (Meta / TikTok / Snap) + التنبيهات</h3>
+                                    <p>تتفعّل تلقائياً في صفحة المتجر بمجرد حفظها — بدون تعديل أي كود</p>
+                                </div>
+                                <div class="toolbar-actions">
+                                    <button type="button" id="testSoundBtn" class="btn btn-soft btn-sm"><i class="fas fa-volume-high"></i> اختبار الصوت</button>
+                                    <button type="button" id="enableBrowserNotifBtn" class="btn btn-soft btn-sm"><i class="fas fa-bell"></i> تفعيل إشعارات المتصفح</button>
+                                </div>
+                            </div>
+                            <form id="pixelsForm" class="settings-form">
+                                <div class="calc-grid" style="grid-template-columns: repeat(3, 1fr);">
+                                    <div class="field">
+                                        <label for="cfgMetaPixel">Meta (Facebook) Pixel ID</label>
+                                        <input type="text" id="cfgMetaPixel" dir="ltr" placeholder="مثلاً: 123456789012345">
+                                    </div>
+                                    <div class="field">
+                                        <label for="cfgTiktokPixel">TikTok Pixel ID</label>
+                                        <input type="text" id="cfgTiktokPixel" dir="ltr" placeholder="مثلاً: CXXXXXXXXXXXXX">
+                                    </div>
+                                    <div class="field">
+                                        <label for="cfgSnapPixel">Snapchat Pixel ID</label>
+                                        <input type="text" id="cfgSnapPixel" dir="ltr" placeholder="مثلاً: xxxxxxxx-xxxx-...">
+                                    </div>
+                                </div>
+                                <label class="remember-row">
+                                    <input type="checkbox" id="cfgSoundAlerts" checked>
+                                    <span>تشغيل صوت تنبيه تلقائياً عند وصول أي طلب جديد</span>
+                                </label>
+                                <div class="settings-actions">
+                                    <button type="submit" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ البكسلات في Firebase</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Change Password (Firebase Auth) -->
+                        <article class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-key"></i> حساب الدخول وتغيير كلمة السر</h3>
+                                    <p>الحساب المسجّل حالياً: <strong id="currentUserEmailText" dir="ltr">—</strong></p>
+                                </div>
+                            </div>
+                            <form id="changePasswordForm" class="settings-form">
+                                <div class="field">
+                                    <label for="curPasswordInput">كلمة السر الحالية</label>
+                                    <div class="input-icon has-toggle">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="curPasswordInput" placeholder="كلمة السر الحالية" dir="ltr" autocomplete="current-password">
+                                        <button type="button" class="toggle-pass-btn light" data-toggle-pass="curPasswordInput" aria-label="إظهار أو إخفاء"><i class="far fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="newPasswordInput">كلمة السر الجديدة (6 أحرف على الأقل)</label>
+                                    <div class="input-icon has-toggle">
+                                        <i class="fas fa-shield"></i>
+                                        <input type="password" id="newPasswordInput" placeholder="كلمة السر الجديدة" dir="ltr" autocomplete="new-password">
+                                        <button type="button" class="toggle-pass-btn light" data-toggle-pass="newPasswordInput" aria-label="إظهار أو إخفاء"><i class="far fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="submit" id="changePassBtn" class="btn btn-emerald"><i class="fas fa-key"></i> تحديث كلمة السر</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Owner PIN Lock for Sensitive Panels (Cloud Keys & Security Rules) -->
+                        <article id="ownerLockGate" class="panel panel-span-2 owner-lock-card">
+                            <div class="owner-lock-icon"><i class="fas fa-user-lock"></i></div>
+                            <h3>مفاتيح الربط وقواعد الحماية — للمالك فقط</h3>
+                            <p>هذا القسم محمي برمز سري عشان محدش يعدّل مفاتيح Firebase أو Supabase أو يشوف قواعد الحماية غيرك.</p>
+                            <form id="ownerUnlockForm" class="owner-lock-form" novalidate>
+                                <div class="input-icon has-toggle">
+                                    <i class="fas fa-key"></i>
+                                    <input type="password" id="ownerPinInput" placeholder="أدخل الرمز السري للمالك" autocomplete="off" dir="ltr">
+                                    <button type="button" class="toggle-pass-btn" data-toggle-pass="ownerPinInput" aria-label="إظهار أو إخفاء الرمز">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <button type="submit" class="btn btn-gold"><i class="fas fa-lock-open"></i> فتح</button>
+                            </form>
+                            <p id="ownerLockError" class="owner-lock-error" hidden></p>
+                        </article>
+
+                        <!-- Unlocked Status Bar -->
+                        <div id="ownerUnlockedBar" class="owner-unlocked-bar panel-span-2" hidden>
+                            <span><i class="fas fa-shield-check"></i> تم فتح إعدادات المالك الحساسة</span>
+                            <button type="button" id="ownerRelockBtn" class="btn btn-xs btn-soft"><i class="fas fa-lock"></i> قفل القسم مجدداً</button>
+                        </div>
+
+                        <!-- Cloud Keys Form (Firebase & Supabase) -->
+                        <article id="cloudKeysPanel" class="panel panel-span-2" hidden>
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-cloud"></i> مفاتيح الربط (Firebase للبيانات + Supabase للصور)</h3>
+                                    <p>التعديل هنا يُحفظ محلياً في هذا المتصفح للاختبار السريع — لحفظها لكل الأجهزة ضعها في ملف <code>cloud-config.js</code>.</p>
+                                </div>
+                                <div class="toolbar-actions">
+                                    <button type="button" id="testCloudBtn" class="btn btn-soft btn-sm"><i class="fas fa-plug"></i> اختبار Supabase</button>
+                                    <button type="button" id="resetCloudOverrideBtn" class="btn btn-danger btn-sm"><i class="fas fa-rotate-left"></i> استرجاع cloud-config.js</button>
+                                </div>
+                            </div>
+                            <form id="cloudConfigSettingsForm" class="settings-form">
+                                <div class="cloud-settings-columns">
+                                    <div class="cloud-box">
+                                        <h4><i class="fas fa-fire"></i> Firebase (Auth + Firestore)</h4>
+                                        <div class="calc-grid">
+                                            <div class="field">
+                                                <label for="setFbApiKey">apiKey</label>
+                                                <input type="text" id="setFbApiKey" dir="ltr" placeholder="AIza...">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setFbAuthDomain">authDomain</label>
+                                                <input type="text" id="setFbAuthDomain" dir="ltr" placeholder="xxx.firebaseapp.com">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setFbProjectId">projectId</label>
+                                                <input type="text" id="setFbProjectId" dir="ltr" placeholder="your-project-id">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setFbStorageBucket">storageBucket</label>
+                                                <input type="text" id="setFbStorageBucket" dir="ltr" placeholder="xxx.firebasestorage.app">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setFbSenderId">messagingSenderId</label>
+                                                <input type="text" id="setFbSenderId" dir="ltr" placeholder="1234567890">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setFbAppId">appId</label>
+                                                <input type="text" id="setFbAppId" dir="ltr" placeholder="1:123:web:abc">
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label for="setAuthDomain">دومين اسم المستخدم (Username Domain)</label>
+                                            <input type="text" id="setAuthDomain" dir="ltr" placeholder="saadah.store">
+                                        </div>
+                                    </div>
+
+                                    <div class="cloud-box">
+                                        <h4><i class="fas fa-image"></i> Supabase Storage (الصور فقط)</h4>
+                                        <div class="field">
+                                            <label for="setSbUrl">Project URL</label>
+                                            <input type="url" id="setSbUrl" dir="ltr" placeholder="https://xxxx.supabase.co">
+                                        </div>
+                                        <div class="field">
+                                            <label for="setSbAnonKey">Anon / Publishable Key</label>
+                                            <input type="text" id="setSbAnonKey" dir="ltr" placeholder="eyJhbGciOi...">
+                                        </div>
+                                        <div class="calc-grid">
+                                            <div class="field">
+                                                <label for="setSbBucket">اسم الـ Bucket</label>
+                                                <input type="text" id="setSbBucket" dir="ltr" placeholder="products">
+                                            </div>
+                                            <div class="field">
+                                                <label for="setSbFolder">اسم المجلد</label>
+                                                <input type="text" id="setSbFolder" dir="ltr" placeholder="images">
+                                            </div>
+                                        </div>
+                                        <div class="callout-warn">
+                                            <i class="fas fa-circle-info"></i>
+                                            <span>تأكد أن الـ Bucket في Supabase مضبوط على <strong>Public</strong> مع سياسات السماح برفع/حذف الصور (راجع القواعد بالأسفل).</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="submit" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ المفاتيح وإعادة التحميل</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <!-- Copyable Rules Guide -->
+                        <article id="cloudRulesPanel" class="panel panel-span-2" hidden>
+                            <div class="panel-head">
+                                <div>
+                                    <h3><i class="fas fa-shield-halved"></i> قواعد الحماية المطلوبة (Firestore & Supabase)</h3>
+                                    <p>انسخ هذه القواعد والصقها في لوحة Firebase و Supabase لتفعيل الحماية الكاملة — راجع أيضاً ملف <code>FIREBASE_SUPABASE_SETUP.md</code></p>
+                                </div>
+                            </div>
+                            <div class="rules-grid">
+                                <div class="rule-block">
+                                    <div class="rule-head">
+                                        <strong>Firestore Security Rules</strong>
+                                        <button type="button" class="btn btn-xs btn-soft" data-copy-target="firestoreRulesCode"><i class="fas fa-copy"></i> نسخ</button>
+                                    </div>
+                                    <pre id="firestoreRulesCode" dir="ltr">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // الطلبات: أي زائر يقدر ينشئ طلب، لكن المدير المسجّل فقط يقرأ ويعدّل ويحذف
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasAll(['OrderRef','Name','Phone','Total'])
+                    && request.resource.data.Status == 'جديد';
+      allow read, update, delete: if request.auth != null;
+    }
+    // المنتجات والإعدادات: القراءة متاحة للمتجر، والتعديل للمدير فقط
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    // الزيارات: أي زائر يسجّل زيارة جديدة فقط، والمدير المسجّل فقط يقرأها
+    match /visits/{visitId} {
+      allow create: if request.resource.data.keys().hasAll(['date', 'visitorId', 'isUnique'])
+                    && request.resource.data.visitorId is string
+                    && request.resource.data.date is string;
+      allow read, delete: if request.auth != null;
+    }
+  }
+}</pre>
+                                </div>
+
+                                <div class="rule-block">
+                                    <div class="rule-head">
+                                        <strong>Supabase Storage SQL Policies</strong>
+                                        <button type="button" class="btn btn-xs btn-soft" data-copy-target="supabaseSqlCode"><i class="fas fa-copy"></i> نسخ</button>
+                                    </div>
+                                    <pre id="supabaseSqlCode" dir="ltr">-- 1. إنشاء bucket باسم products (Public)
+insert into storage.buckets (id, name, public)
+values ('products', 'products', true)
+on conflict (id) do nothing;
+
+-- 2. السماح بعرض الصور للجميع
+create policy "Public read product images"
+on storage.objects for select
+using (bucket_id = 'products');
+
+-- 3. السماح برفع/تعديل/حذف الصور (لأن تسجيل الدخول على Firebase)
+create policy "Allow upload product images"
+on storage.objects for insert
+with check (bucket_id = 'products');
+
+create policy "Allow update product images"
+on storage.objects for update
+using (bucket_id = 'products');
+
+create policy "Allow delete product images"
+on storage.objects for delete
+using (bucket_id = 'products');</pre>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <div class="modal-head">
+                <div>
+                    <span class="modal-eyebrow">تفاصيل الطلب</span>
+                    <h3 id="detailTitle">#SA-1000</h3>
+                </div>
+                <button type="button" id="closeDetailBtn" class="icon-btn" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="detailBody" class="modal-body"></div>
+            <div class="modal-extra-section">
+                <div id="detailDuplicateAlert" class="dup-alert" hidden>
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span id="detailDuplicateText"></span>
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                    <label for="detailNoteInput"><i class="fas fa-note-sticky"></i> ملاحظات داخلية على الطلب (تُحفظ في Firebase)</label>
+                    <div class="note-save-row">
+                        <textarea id="detailNoteInput" rows="2" placeholder="مثلاً: مردش على الاتصال، نتواصل العصر — أو عميل جاد أكد الشحن"></textarea>
+                        <button type="button" id="saveDetailNoteBtn" class="btn btn-emerald btn-sm"><i class="fas fa-floppy-disk"></i> حفظ</button>
+                    </div>
+                </div>
+                <div id="detailHistoryWrap" class="history-wrap" hidden>
+                    <strong><i class="fas fa-clock-rotate-left"></i> سجل تغيير الحالة</strong>
+                    <ul id="detailHistoryList"></ul>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <a href="#" id="detailWhatsappBtn" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> مراسلة واتساب</a>
+                <button type="button" id="detailPrintBtn" class="btn btn-soft"><i class="fas fa-print"></i> طباعة بوليصة</button>
+                <button type="button" id="detailDeleteBtn" class="btn btn-danger"><i class="fas fa-trash"></i> حذف الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add / Edit Product Modal (with Supabase Image Upload) -->
+    <div id="productModalOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+            <div class="modal-head">
+                <div>
+                    <span class="modal-eyebrow">Firebase Data • Supabase Image</span>
+                    <h3 id="productModalTitle">إضافة منتج جديد</h3>
+                </div>
+                <button type="button" id="closeProductModalBtn" class="icon-btn" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm" class="modal-body product-form">
+                <!-- Supabase Image Uploader -->
+                <div class="img-uploader-wrap">
+                    <div id="prodDropZone" class="img-drop-zone" role="button" tabindex="0">
+                        <img id="prodImagePreview" src="" alt="معاينة الصورة" hidden>
+                        <div id="prodDropPlaceholder" class="drop-placeholder">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                            <strong>اسحب صورة المنتج هنا أو اضغط للاختيار</strong>
+                            <span>PNG, JPG, WebP — الحد الأقصى 5MB (تُرفع على Supabase)</span>
+                        </div>
+                        <input type="file" id="prodImageFile" accept="image/*" hidden>
+                    </div>
+                    <div class="img-upload-meta">
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="prodImageUrl">أو رابط الصورة المباشر (يُملأ تلقائياً بعد الرفع)</label>
+                            <input type="text" id="prodImageUrl" dir="ltr" placeholder="https://xxx.supabase.co/storage/v1/object/public/products/...">
+                        </div>
+                        <div id="prodUploadStatus" class="upload-status-text" hidden></div>
+                    </div>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="field">
+                        <label for="prodId">معرّف المنتج (ID بالإنجليزية)</label>
+                        <input type="text" id="prodId" dir="ltr" placeholder="مثال: royal_gel" required pattern="[a-zA-Z0-9_-]+">
+                    </div>
+                    <div class="field">
+                        <label for="prodSheetKey">مفتاح الطلبات (Sheet Key)</label>
+                        <input type="text" id="prodSheetKey" dir="ltr" placeholder="مثال: RoyalGel" required>
+                    </div>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="field">
+                        <label for="prodName">اسم المنتج بالكامل</label>
+                        <input type="text" id="prodName" placeholder="مثال: المجموعة الملكية — كريم ..." required>
+                    </div>
+                    <div class="field">
+                        <label for="prodBadge">الوسام (Badge)</label>
+                        <input type="text" id="prodBadge" placeholder="مثال: الأكثر طلباً">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="prodShortDesc">الوصف المختصر</label>
+                    <textarea id="prodShortDesc" rows="2" placeholder="وصف جذاب يظهر في بطاقة المنتج في المتجر"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="prodContents">محتويات الباقة (سطر لكل نقطة)</label>
+                    <textarea id="prodContents" rows="3" placeholder="عبوة أصلية محكمة الإغلاق&#10;تغليف شحن سري وآمن&#10;فحص كامل قبل الإرسال"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="prodUsage">طريقة الاستخدام</label>
+                    <textarea id="prodUsage" rows="2" placeholder="إرشادات الاستخدام..."></textarea>
+                </div>
+
+                <div class="tiers-editor">
+                    <h4>الباقات والأسعار (ريال سعودي)</h4>
+                    <div class="tiers-editor-grid">
+                        <div class="tier-edit-box">
+                            <span class="tier-edit-num">باقة 1</span>
+                            <input type="text" id="tier1Label" value="حبة وحدة" placeholder="اسم الباقة" required>
+                            <input type="number" id="tier1Price" min="1" step="1" placeholder="السعر" required>
+                        </div>
+                        <div class="tier-edit-box">
+                            <span class="tier-edit-num">باقة 2</span>
+                            <input type="text" id="tier2Label" value="حبتين" placeholder="اسم الباقة" required>
+                            <input type="number" id="tier2Price" min="1" step="1" placeholder="السعر" required>
+                        </div>
+                        <div class="tier-edit-box">
+                            <span class="tier-edit-num">باقة 3</span>
+                            <input type="text" id="tier3Label" value="3 حبات" placeholder="اسم الباقة" required>
+                            <input type="number" id="tier3Price" min="1" step="1" placeholder="السعر" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="field">
+                        <label for="prodSortOrder">ترتيب العرض</label>
+                        <input type="number" id="prodSortOrder" value="10" min="1" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="prodCategory">تصنيف الفلتر بالمتجر</label>
+                        <select id="prodCategory">
+                            <option value="bestseller">الأكثر طلباً (bestseller)</option>
+                            <option value="value">أعلى توفير (value)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="remember-row" style="margin-bottom:4px;">
+                    <input type="checkbox" id="prodActive" checked>
+                    <span>المنتج مفعّل ويظهر في صفحة المتجر</span>
+                </label>
+
+                <div class="modal-foot modal-foot-inline">
+                    <button type="button" id="cancelProductBtn" class="btn btn-soft">إلغاء</button>
+                    <button type="submit" id="saveProductBtn" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Cloud Config Modal (accessible from Login Gate) -->
+    <div id="quickConfigOverlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card modal-card-lg" role="dialog" aria-modal="true" aria-labelledby="quickConfigTitle">
+            <div class="modal-head">
+                <div>
+                    <span class="modal-eyebrow">الربط السريع</span>
+                    <h3 id="quickConfigTitle">إعداد مفاتيح Firebase و Supabase</h3>
+                </div>
+                <button type="button" id="closeQuickConfigBtn" class="icon-btn" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="quickConfigForm" class="modal-body">
+                <p class="modal-hint">تُحفظ هذه المفاتيح في متصفحك فوراً للتجربة والربط. لنشرها لجميع الأجهزة والزوار، ضعها داخل ملف <code>cloud-config.js</code>.</p>
+                <div class="cloud-settings-columns">
+                    <div class="cloud-box">
+                        <h4><i class="fas fa-fire"></i> Firebase</h4>
+                        <div class="field"><label for="qcFbApiKey">apiKey</label><input type="text" id="qcFbApiKey" dir="ltr" placeholder="AIza..."></div>
+                        <div class="field"><label for="qcFbAuthDomain">authDomain</label><input type="text" id="qcFbAuthDomain" dir="ltr" placeholder="xxx.firebaseapp.com"></div>
+                        <div class="field"><label for="qcFbProjectId">projectId</label><input type="text" id="qcFbProjectId" dir="ltr" placeholder="your-project-id"></div>
+                        <div class="field"><label for="qcFbStorageBucket">storageBucket</label><input type="text" id="qcFbStorageBucket" dir="ltr" placeholder="xxx.firebasestorage.app"></div>
+                        <div class="field"><label for="qcFbSenderId">messagingSenderId</label><input type="text" id="qcFbSenderId" dir="ltr" placeholder="1234567890"></div>
+                        <div class="field"><label for="qcFbAppId">appId</label><input type="text" id="qcFbAppId" dir="ltr" placeholder="1:123:web:abc"></div>
+                        <div class="field"><label for="qcAuthDomain">دومين اسم المستخدم</label><input type="text" id="qcAuthDomain" dir="ltr" placeholder="saadah.store"></div>
+                    </div>
+                    <div class="cloud-box">
+                        <h4><i class="fas fa-image"></i> Supabase Storage</h4>
+                        <div class="field"><label for="qcSbUrl">Project URL</label><input type="url" id="qcSbUrl" dir="ltr" placeholder="https://xxxx.supabase.co"></div>
+                        <div class="field"><label for="qcSbAnonKey">Anon Key</label><input type="text" id="qcSbAnonKey" dir="ltr" placeholder="eyJhbGciOi..."></div>
+                        <div class="field"><label for="qcSbBucket">اسم الـ Bucket</label><input type="text" id="qcSbBucket" dir="ltr" placeholder="products"></div>
+                        <div class="field"><label for="qcSbFolder">المجلد</label><input type="text" id="qcSbFolder" dir="ltr" placeholder="images"></div>
+                    </div>
+                </div>
+                <div class="modal-foot modal-foot-inline">
+                    <button type="button" id="cancelQuickConfigBtn" class="btn btn-soft">إغلاق</button>
+                    <button type="submit" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ وتفعيل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Firebase Compat SDKs (Auth + Firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <!-- Supabase JS v2 (Storage for Images only) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Shared Cloud Config & Dashboard Script -->
+    <script src="cloud-config.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

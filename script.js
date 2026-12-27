@@ -22,25 +22,6 @@ const CONFIG = {
 // 2. Product Catalog (Prices, Contents, Usage)
 // ==========================================
 const PRODUCTS = {
-    rhino: {
-        id: 'rhino',
-        name: 'راينو جولد جيل (RHINO GOLD)',
-        sheetKey: 'RhinoGold',
-        badge: 'عرض خاص اليوم',
-        shortDesc: 'جيل مخصص للرجال (50 مل) يدعم أداءً أفضل، ثقة أكبر، ورضا أكثر بتركيبة سريعة الامتصاص وتغليف سري وآمن.',
-        image: 'image/rhino-gold.jpg',
-        contents: [
-            'عبوة راينو جولد جيل (RHINO GOLD) بحجم 50 مل بتغليف أصلي محكم',
-            'يدعم الأداء الأفضل والنشاط ويعزز الثقة والرضا',
-            'تغليف شحن سري وآمن لا يظهر محتوى الطلب أبداً'
-        ],
-        usage: 'للاستخدام الخارجي للبالغين فقط (+18) طبقاً للإرشادات المكتوبة على العبوة، ويُحفظ في مكان بارد وجاف بعيداً عن متناول الأطفال.',
-        tiers: {
-            1: { label: 'حبة وحدة', sheetLabel: '1 Pack', price: 119, qtyPacks: 1 },
-            2: { label: 'حبتين', sheetLabel: '2 Packs', price: 169, qtyPacks: 2 },
-            3: { label: '3 حبات', sheetLabel: '3 Packs', price: 199, qtyPacks: 3 }
-        }
-    },
     basic: {
         id: 'basic',
         name: 'المجموعة الأساسية — كريم CAIQING',
@@ -312,7 +293,6 @@ function firePurchaseOnce(refCode, payload) {
 const CART_STORAGE_KEY = 'saadah_store_cart_v2';
 
 const selectedTiers = {
-    rhino: 1,
     basic: 2,
     basic2: 2,
     special: 2,
@@ -321,10 +301,10 @@ const selectedTiers = {
     premium: 2
 };
 
-let activeShowcaseProductId = 'rhino';
-let lastViewedProductId = 'rhino';
-let qvProductId = 'rhino';
-let qvSelectedTier = 1;
+let activeShowcaseProductId = 'basic';
+let lastViewedProductId = 'basic';
+let qvProductId = 'basic';
+let qvSelectedTier = 2;
 let cart = loadCart();
 
 // ==========================================
@@ -460,7 +440,6 @@ function syncWhatsAppLinks() {
 function applyAdLandingTargeting() {
     const rawTarget = (ATTRIBUTION.landing_product || '').trim().toLowerCase();
     const aliasMap = {
-        rhino: 'rhino', rhinogold: 'rhino',
         basic: 'basic', typea: 'basic',
         basic2: 'basic2', typea2: 'basic2',
         special: 'special', typeimg5: 'special',
@@ -470,8 +449,8 @@ function applyAdLandingTargeting() {
     };
     const targetId = aliasMap[rawTarget];
     if (!targetId || !PRODUCTS[targetId]) {
-        lastViewedProductId = 'rhino';
-        trackEvent('ViewContent', { ids: ['rhino'], name: PRODUCTS.rhino.name, value: PRODUCTS.rhino.tiers[1].price });
+        lastViewedProductId = 'advanced';
+        trackEvent('ViewContent', { ids: ['advanced'], name: PRODUCTS.advanced.name, value: PRODUCTS.advanced.tiers[2].price });
         return;
     }
 
@@ -563,9 +542,10 @@ if (heroPrimaryCta) {
 const heroOrderBundleBtn = document.getElementById('heroOrderBundleBtn');
 if (heroOrderBundleBtn) {
     heroOrderBundleBtn.addEventListener('click', () => {
-        const productId = heroOrderBundleBtn.dataset.heroProduct || 'rhino';
+        const productId = heroOrderBundleBtn.dataset.heroProduct || 'advanced';
+        const heroTier = Number(heroOrderBundleBtn.dataset.heroTier) || selectedTiers[productId] || 2;
         if (PRODUCTS[productId]) {
-            addToCart(productId, selectedTiers[productId] || 1, { goToCheckout: true });
+            addToCart(productId, heroTier, { goToCheckout: true });
         } else {
             scrollToCheckout();
         }
@@ -597,9 +577,14 @@ function updateShowcase(productId) {
     syncWhatsAppLinks();
 }
 
-document.querySelectorAll('#showcaseThumbs .thumb-btn').forEach(btn => {
-    btn.addEventListener('click', () => updateShowcase(btn.dataset.productId));
-});
+// Event delegation so dynamically loaded Firestore products work in Showcase too
+const showcaseThumbsEl = document.getElementById('showcaseThumbs');
+if (showcaseThumbsEl) {
+    showcaseThumbsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.thumb-btn[data-product-id]');
+        if (btn) updateShowcase(btn.dataset.productId);
+    });
+}
 
 if (showcaseQuickViewBtn) {
     showcaseQuickViewBtn.addEventListener('click', () => openQuickView(activeShowcaseProductId));
@@ -689,24 +674,24 @@ reviewFilterBtns.forEach(btn => {
 });
 
 // ==========================================
-// 13. FAQ Accordion
+// 13. FAQ Accordion (delegated so Firestore FAQs work too)
 // ==========================================
-document.querySelectorAll('.faq-question').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        if (!item) return;
-        const willOpen = !item.classList.contains('open');
+document.querySelector('.faq-list')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.faq-question');
+    if (!btn) return;
+    const item = btn.closest('.faq-item');
+    if (!item) return;
+    const willOpen = !item.classList.contains('open');
 
-        document.querySelectorAll('.faq-item.open').forEach(openItem => {
-            if (openItem !== item) {
-                openItem.classList.remove('open');
-                openItem.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        item.classList.toggle('open', willOpen);
-        btn.setAttribute('aria-expanded', String(willOpen));
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        if (openItem !== item) {
+            openItem.classList.remove('open');
+            openItem.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
+        }
     });
+
+    item.classList.toggle('open', willOpen);
+    btn.setAttribute('aria-expanded', String(willOpen));
 });
 
 // ==========================================
@@ -1633,7 +1618,10 @@ if (leadForm) {
         }
 
         const totalQty = getTotalQty();
-        const totalPrice = getTotalPrice();
+        const subtotalPrice = getTotalPrice();
+        const couponDiscount = getCouponDiscount(subtotalPrice);
+        const totalPrice = Math.max(0, subtotalPrice - couponDiscount);
+        const appliedCouponCode = appliedCoupon ? appliedCoupon.code : '';
         const productIds = cart.map(i => i.productId);
         const productSummaryForSheet = cart
             .map(item => `${item.sheetKey} - ${item.sheetLabel} x${item.qty} (${item.unitPrice * item.qty} SAR)`)
@@ -1663,6 +1651,7 @@ if (leadForm) {
         formData.append('TotalQty', String(totalQty));
         formData.append('Total', `${totalPrice} SAR`);
         formData.append('PaymentMethod', 'الدفع عند الاستلام');
+        if (appliedCouponCode) formData.append('Coupon', `${appliedCouponCode} (-${couponDiscount} SAR)`);
         // UTM Attribution fields for CPA campaign tracking
         formData.append('UTM_Source', ATTRIBUTION.utm_source);
         formData.append('UTM_Medium', ATTRIBUTION.utm_medium);
@@ -1672,16 +1661,15 @@ if (leadForm) {
         formData.append('ClickID', ATTRIBUTION.click_id);
         formData.append('LandingProduct', ATTRIBUTION.landing_product || lastViewedProductId);
 
-        fetch(CONFIG.SCRIPT_URL, { method: 'POST', body: formData })
-            .then(() => {
-                // Fire Purchase conversion event ONCE after confirmed Google Sheets submission
-                firePurchaseOnce(refCode, {
-                    ids: productIds,
-                    name: itemsPlainText,
-                    value: totalPrice
-                });
+        const onOrderSaved = () => {
+            // Fire Purchase conversion event ONCE after confirmed submission
+            firePurchaseOnce(refCode, {
+                ids: productIds,
+                name: itemsPlainText,
+                value: totalPrice
+            });
 
-                const modalHTML = `
+            const modalHTML = `
                     <div><strong>الاسم:</strong> ${escapeHTML(name)}</div>
                     <div><strong>الجوال:</strong> <span dir="ltr">${escapeHTML(normalizedPhone)}</span></div>
                     <div><strong>المنطقة:</strong> ${escapeHTML(region)}</div>
@@ -1692,15 +1680,78 @@ if (leadForm) {
                     <div style="margin-top:8px;"><strong>الإجمالي عند الاستلام:</strong> ${formatSAR(totalPrice)}</div>
                 `;
 
-                const waConfirmMsg = `السلام عليكم، سجلت طلبي في متجر السعادة برقم ${refCode}\nالاسم: ${name}\nالجوال: ${normalizedPhone}\nالمدينة: ${city} (${region})\nالمنتجات: ${itemsPlainText}\nالإجمالي: ${formatSAR(totalPrice)}`;
+            const waConfirmMsg = `السلام عليكم، سجلت طلبي في متجر السعادة برقم ${refCode}\nالاسم: ${name}\nالجوال: ${normalizedPhone}\nالمدينة: ${city} (${region})\nالمنتجات: ${itemsPlainText}\nالإجمالي: ${formatSAR(totalPrice)}`;
 
-                leadForm.reset();
-                populateCitiesForRegion('');
-                clearCart();
-                submitOrderBtn.disabled = false;
-                submitBtnText.textContent = 'أكّد طلبك الحين';
-                openOrderModal(refCode, modalHTML, waConfirmMsg);
-            })
+            leadForm.reset();
+            appliedCoupon = null;
+            const cFb = document.getElementById('couponFeedback');
+            if (cFb) { cFb.hidden = true; cFb.textContent = ''; }
+            populateCitiesForRegion('');
+            clearCart();
+            submitOrderBtn.disabled = false;
+            submitBtnText.textContent = 'أكّد طلبك الحين';
+            openOrderModal(refCode, modalHTML, waConfirmMsg);
+        };
+
+        const sendSheetsBackup = () => {
+            const targetUrl = runtimeSheetsUrl || CONFIG.SCRIPT_URL;
+            if (!targetUrl) return Promise.resolve();
+            return fetch(targetUrl, { method: 'POST', body: formData });
+        };
+
+        // 1. Primary: Firebase Cloud Firestore (if configured)
+        if (storeDb) {
+            const now = new Date();
+            const riyadhStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+            const orderDoc = {
+                OrderRef: refCode,
+                CreatedAt: riyadhStr,
+                createdAtMs: now.getTime(),
+                Status: 'جديد',
+                Name: name,
+                Phone: normalizedPhone,
+                Region: region,
+                City: city,
+                Address: fullAddressForSheet,
+                Product: productSummaryForSheet,
+                TotalQty: String(totalQty),
+                Total: `${totalPrice} SAR`,
+                Coupon: appliedCouponCode ? `${appliedCouponCode} (-${couponDiscount} SAR)` : '',
+                PaymentMethod: 'الدفع عند الاستلام',
+                UTM_Source: ATTRIBUTION.utm_source || '',
+                UTM_Medium: ATTRIBUTION.utm_medium || '',
+                UTM_Campaign: ATTRIBUTION.utm_campaign || '',
+                UTM_Content: ATTRIBUTION.utm_content || '',
+                UTM_Term: ATTRIBUTION.utm_term || '',
+                ClickID: ATTRIBUTION.click_id || '',
+                LandingProduct: ATTRIBUTION.landing_product || lastViewedProductId || ''
+            };
+
+            storeDb.collection('orders').add(orderDoc)
+                .then(() => {
+                    // Optional non-blocking backup to Google Sheets
+                    if (runtimeSheetsBackupEnabled) {
+                        sendSheetsBackup().catch(() => {});
+                    }
+                    onOrderSaved();
+                })
+                .catch(error => {
+                    console.error('Firestore order error:', error);
+                    // Fallback to Google Sheets if Firestore fails
+                    sendSheetsBackup()
+                        .then(onOrderSaved)
+                        .catch(() => {
+                            submitOrderBtn.disabled = false;
+                            submitBtnText.textContent = `أكّد طلبك الحين (${formatSAR(totalPrice)})`;
+                            showAlert('صار خطأ بسيط أثناء إرسال الطلب، فضلاً جرّب مرة ثانية أو راسلنا واتساب.', 'error');
+                        });
+                });
+            return;
+        }
+
+        // 2. Fallback: Google Sheets (when Firebase isn't configured yet)
+        sendSheetsBackup()
+            .then(onOrderSaved)
             .catch(error => {
                 console.error('Error!', error.message);
                 submitOrderBtn.disabled = false;
@@ -1834,3 +1885,401 @@ if (spyTargets.length > 0) {
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     updateActiveNav();
 }
+
+// ==========================================
+// 22. Firebase Firestore + Supabase Images Sync
+// ==========================================
+let storeDb = null;
+let runtimeSheetsBackupEnabled = true;
+let runtimeSheetsUrl = CONFIG.SCRIPT_URL;
+let availableCoupons = [];
+let appliedCoupon = null;
+
+function getCouponDiscount(subtotal) {
+    if (!appliedCoupon || subtotal <= 0) return 0;
+    if (appliedCoupon.type === 'percent') {
+        return Math.min(subtotal, Math.round((subtotal * Number(appliedCoupon.value || 0)) / 100));
+    }
+    return Math.min(subtotal, Math.round(Number(appliedCoupon.value || 0)));
+}
+
+document.getElementById('applyCouponBtn')?.addEventListener('click', () => {
+    const input = document.getElementById('couponInput');
+    const fb = document.getElementById('couponFeedback');
+    if (!input || !fb) return;
+    const code = input.value.trim().toUpperCase();
+    const match = availableCoupons.find(c => c.active !== false && String(c.code).toUpperCase() === code);
+    if (!code || !match) {
+        appliedCoupon = null;
+        fb.hidden = false;
+        fb.classList.add('error');
+        fb.textContent = 'كود الخصم غير صحيح أو منتهي الصلاحية.';
+        return;
+    }
+    appliedCoupon = match;
+    const sub = getTotalPrice();
+    const disc = getCouponDiscount(sub);
+    fb.hidden = false;
+    fb.classList.remove('error');
+    fb.textContent = `تم تطبيق الكود (${match.code})! خصم ${match.type === 'percent' ? `${match.value}%` : `${match.value} ريال`} ${sub > 0 ? `(وفّرت ${disc} ريال)` : ''}`;
+});
+
+function initPixelsFromFirestore(pixels) {
+    if (!pixels) return;
+    // Meta Pixel
+    if (pixels.metaPixelId && !window.fbq) {
+        CONFIG.PIXELS.metaPixelId = pixels.metaPixelId;
+        (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', pixels.metaPixelId);
+        window.fbq('track', 'PageView');
+    }
+    // TikTok Pixel
+    if (pixels.tiktokPixelId && !window.ttq) {
+        CONFIG.PIXELS.tiktokPixelId = pixels.tiktokPixelId;
+        (function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie'];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var r='https://analytics.tiktok.com/i18n/pixel/events.js';var n=d.createElement('script');n.async=!0;n.src=r+'?sdkid='+e+'&lib='+t;var a=d.getElementsByTagName('script')[0];a.parentNode.insertBefore(n,a)};ttq.load(pixels.tiktokPixelId);ttq.page()})(window,document,'ttq');
+    }
+    // Snap Pixel
+    if (pixels.snapPixelId && !window.snaptr) {
+        CONFIG.PIXELS.snapPixelId = pixels.snapPixelId;
+        (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';var r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u)})(window,document,'https://sc-static.net/scevent.min.js');
+        window.snaptr('init', pixels.snapPixelId);
+        window.snaptr('track', 'PAGE_VIEW');
+    }
+}
+
+function applyContentFromFirestore(content) {
+    if (!content) return;
+    // 1. Announcement Ticker
+    const bar = document.querySelector('.announcement-bar');
+    if (bar) {
+        if (content.tickerEnabled === false) {
+            bar.hidden = true;
+        } else if (Array.isArray(content.tickerItems) && content.tickerItems.length > 0) {
+            bar.hidden = false;
+            const groupHTML = content.tickerItems.map(txt =>
+                `<span><i class="fas fa-check-circle"></i> ${escapeHTML(txt)}</span><span class="dot-sep" aria-hidden="true">✦</span>`
+            ).join('');
+            bar.querySelectorAll('.ticker-group').forEach(g => { g.innerHTML = groupHTML; });
+        }
+    }
+
+    // 2. Coupons
+    availableCoupons = Array.isArray(content.coupons) ? content.coupons.filter(c => c && c.active !== false) : [];
+    const couponBox = document.getElementById('couponCheckoutBox');
+    if (couponBox) couponBox.hidden = availableCoupons.length === 0;
+
+    // 3. Reviews (only override defaults if admin added custom reviews)
+    if (Array.isArray(content.reviews) && content.reviews.length > 0) {
+        const grid = document.getElementById('reviewsGrid');
+        if (grid) {
+            grid.innerHTML = content.reviews.map(r => {
+                const stars = '<i class="fas fa-star"></i>'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+                const photoHTML = r.image
+                    ? `<div class="review-photo-wrap" data-lightbox-img="${escapeHTML(r.image)}" data-lightbox-caption="${escapeHTML(r.name)}"><img src="${escapeHTML(r.image)}" alt="${escapeHTML(r.name)}" decoding="async"><span class="photo-tag"><i class="fas fa-camera"></i> صورة الطلب</span></div>`
+                    : '';
+                const firstChar = escapeHTML((r.name || 'ع').trim().charAt(0));
+                return `<article class="review-card" data-has-photo="${r.image ? 'true' : 'false'}">
+                    ${photoHTML}
+                    <div class="review-head"><div class="review-stars">${stars}</div><span class="verified-tag"><i class="fas fa-check-circle"></i> عميل موثّق</span></div>
+                    <p class="review-text">"${escapeHTML(r.text)}"</p>
+                    <div class="review-author"><div class="avatar">${firstChar}</div><div><strong>${escapeHTML(r.name)}</strong><span>${escapeHTML(r.city || '')}</span></div></div>
+                </article>`;
+            }).join('');
+        }
+    }
+
+    // 4. FAQs (only override defaults if admin added custom FAQs)
+    if (Array.isArray(content.faqs) && content.faqs.length > 0) {
+        const faqList = document.querySelector('.faq-list');
+        if (faqList) {
+            faqList.innerHTML = content.faqs.map((f, idx) => `
+                <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                    <button type="button" class="faq-question" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                        <span>${escapeHTML(f.question)}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer"><p>${escapeHTML(f.answer)}</p></div>
+                </div>
+            `).join('');
+        }
+    }
+}
+
+function buildStorefrontCardHTML(p) {
+    const t1 = p.tiers?.[1] || { label: 'حبة وحدة', price: 0, qtyPacks: 1 };
+    const t2 = p.tiers?.[2] || { label: 'حبتين', price: 0, qtyPacks: 2 };
+    const t3 = p.tiers?.[3] || { label: '3 حبات', price: 0, qtyPacks: 3 };
+    const save2 = Math.max(0, t1.price * 2 - t2.price);
+    const save3 = Math.max(0, t1.price * 3 - t3.price);
+    const unit2 = (t2.price / 2).toFixed(1).replace(/\.0$/, '');
+    const unit3 = (t3.price / 3).toFixed(1).replace(/\.0$/, '');
+    const isSpotlight = p.id === 'basic';
+    const ribbonHTML = isSpotlight && p.badge
+        ? `<div class="spotlight-ribbon"><i class="fas fa-crown"></i> ${escapeHTML(p.badge)}</div>`
+        : '';
+    const mediaBadgeHTML = !isSpotlight && p.badge
+        ? `<span class="product-badge badge-primary">${escapeHTML(p.badge)}</span>`
+        : '';
+
+    return `
+        <article class="product-card ${isSpotlight ? 'spotlight-card' : ''}" id="card-${escapeHTML(p.id)}" data-product-id="${escapeHTML(p.id)}" data-category="${escapeHTML(p.category || 'bestseller')}">
+            ${ribbonHTML}
+            <div class="product-media" data-quick-view="${escapeHTML(p.id)}" role="button" tabindex="0" aria-label="عرض تفاصيل ${escapeHTML(p.name)}">
+                ${mediaBadgeHTML}
+                <img src="${escapeHTML(p.image || 'image/image-1.jpeg')}" alt="${escapeHTML(p.name)}" decoding="async">
+                <span class="quick-view-chip"><i class="fas fa-eye"></i> عرض التفاصيل</span>
+            </div>
+            <div class="product-body">
+                <div class="product-meta">
+                    <span class="meta-rating"><i class="fas fa-star"></i> 4.9</span>
+                    <span class="meta-stock"><i class="fas fa-circle"></i> متوفر وجاهز للشحن</span>
+                </div>
+                <h3>${escapeHTML(p.name)}</h3>
+                <p class="product-desc">${escapeHTML(p.shortDesc || '')}</p>
+                <div class="pricing-tiers" role="radiogroup" aria-label="اختر باقة ${escapeHTML(p.name)}">
+                    <button type="button" class="tier" data-tier="1">
+                        <span class="tier-main">
+                            <span class="tier-label"><i class="far fa-circle tier-icon"></i> ${escapeHTML(t1.label)}</span>
+                            <span class="tier-unit">سعر الحبة: ${t1.price} ريال</span>
+                        </span>
+                        <span class="tier-pricing">
+                            <span class="price">${t1.price} ريال</span>
+                        </span>
+                    </button>
+                    <button type="button" class="tier best-value selected" data-tier="2">
+                        <span class="tier-top-pill">اختيار الأغلب</span>
+                        <span class="tier-main">
+                            <span class="tier-label"><i class="fas fa-check-circle tier-icon"></i> ${escapeHTML(t2.label)} ${save2 > 0 ? `<em>وفّر ${save2} ريال</em>` : ''}</span>
+                            <span class="tier-unit">${unit2} ريال للحبة بس</span>
+                        </span>
+                        <span class="tier-pricing">
+                            ${save2 > 0 ? `<del>${t1.price * 2} ريال</del>` : ''}
+                            <span class="price">${t2.price} ريال</span>
+                        </span>
+                    </button>
+                    <button type="button" class="tier" data-tier="3">
+                        <span class="tier-top-pill value-pill">أفضل قيمة</span>
+                        <span class="tier-main">
+                            <span class="tier-label"><i class="far fa-circle tier-icon"></i> ${escapeHTML(t3.label)} ${save3 > 0 ? `<em>وفّر ${save3} ريال</em>` : ''}</span>
+                            <span class="tier-unit">${unit3} ريال للحبة بس</span>
+                        </span>
+                        <span class="tier-pricing">
+                            ${save3 > 0 ? `<del>${t1.price * 3} ريال</del>` : ''}
+                            <span class="price">${t3.price} ريال</span>
+                        </span>
+                    </button>
+                </div>
+                <div class="card-cta-group">
+                    <button type="button" class="btn-primary full-width btn-add-cart" data-product-id="${escapeHTML(p.id)}">
+                        <i class="fas fa-cart-plus"></i> أضف للسلة
+                    </button>
+                    <div class="card-sub-ctas">
+                        <button type="button" class="btn-quick-order" data-product-id="${escapeHTML(p.id)}">
+                            <i class="fas fa-bolt"></i> اطلبها الحين
+                        </button>
+                        <button type="button" class="btn-details" data-quick-view="${escapeHTML(p.id)}">
+                            <i class="fas fa-circle-info"></i> التفاصيل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+function applyRemoteProductsToStorefront(remoteList) {
+    const activeList = remoteList.filter(p => p && p.id && p.active !== false);
+    if (activeList.length === 0) return;
+
+    // 1. Update central PRODUCTS catalog & default selectedTiers
+    Object.keys(PRODUCTS).forEach(k => delete PRODUCTS[k]);
+    activeList.forEach(p => {
+        PRODUCTS[p.id] = {
+            id: p.id,
+            name: p.name || p.id,
+            sheetKey: p.sheetKey || p.id,
+            badge: p.badge || '',
+            category: p.category || 'bestseller',
+            shortDesc: p.shortDesc || '',
+            image: p.image || 'image/image-1.jpeg',
+            contents: Array.isArray(p.contents) && p.contents.length ? p.contents : ['عبوة أصلية مغلقة بإحكام', 'تغليف شحن سري وآمن'],
+            usage: p.usage || '',
+            tiers: {
+                1: Object.assign({ label: 'حبة وحدة', sheetLabel: '1 Pack', qtyPacks: 1 }, p.tiers?.[1] || { price: 0 }),
+                2: Object.assign({ label: 'حبتين', sheetLabel: '2 Packs', qtyPacks: 2 }, p.tiers?.[2] || { price: 0 }),
+                3: Object.assign({ label: '3 حبات', sheetLabel: '3 Packs', qtyPacks: 3 }, p.tiers?.[3] || { price: 0 })
+            }
+        };
+        if (!selectedTiers[p.id]) selectedTiers[p.id] = 2;
+    });
+
+    // 2. Re-render #productsGrid
+    const grid = document.getElementById('productsGrid');
+    if (grid) {
+        grid.innerHTML = activeList.map(p => buildStorefrontCardHTML(PRODUCTS[p.id])).join('');
+    }
+
+    // 3. Re-render #quickProductSelect
+    if (quickProductSelect) {
+        quickProductSelect.innerHTML = '<option value="" disabled selected>-- اختار العرض اللي تبيه --</option>' +
+            activeList.map(p => {
+                const prod = PRODUCTS[p.id];
+                const opts = [1, 2, 3].map(k => {
+                    const t = prod.tiers[k];
+                    return `<option value="${escapeHTML(prod.id)}|${k}">${escapeHTML(t.label)} - ${t.price} ريال</option>`;
+                }).join('');
+                return `<optgroup label="${escapeHTML(prod.name)}">${opts}</optgroup>`;
+            }).join('');
+    }
+
+    // 4. Update "كل العروض (N)" tab count
+    const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+    if (allTab) allTab.textContent = `كل العروض (${activeList.length})`;
+
+    // 5. Rebuild Showcase thumbnails & preview from Firestore/Supabase products
+    const thumbsContainer = document.getElementById('showcaseThumbs');
+    if (thumbsContainer) {
+        const firstActiveId = (typeof activeShowcaseProductId !== 'undefined' && PRODUCTS[activeShowcaseProductId])
+            ? activeShowcaseProductId
+            : activeList[0].id;
+        thumbsContainer.innerHTML = activeList.map(p => {
+            const prod = PRODUCTS[p.id];
+            const isAct = prod.id === firstActiveId;
+            return `<button type="button" class="thumb-btn ${isAct ? 'active' : ''}" data-product-id="${escapeHTML(prod.id)}" aria-label="${escapeHTML(prod.name)}">
+                <img src="${escapeHTML(prod.image)}" alt="${escapeHTML(prod.name)}">
+            </button>`;
+        }).join('');
+        if (typeof updateShowcase === 'function') updateShowcase(firstActiveId);
+    }
+}
+
+function applyHeroConfigFromFirestore(heroCfg) {
+    if (!heroCfg || !heroCfg.productId) return;
+    // If visitor came from a specific ?product=... ad link, keep targeted ad hero!
+    if (ATTRIBUTION && ATTRIBUTION.landing_product) return;
+
+    const product = PRODUCTS[heroCfg.productId];
+    if (!product) return;
+    const tierId = [1, 2, 3].includes(Number(heroCfg.tier)) ? Number(heroCfg.tier) : 2;
+    const tier = product.tiers?.[tierId] || product.tiers?.[2] || product.tiers?.[1];
+    const t1 = product.tiers?.[1];
+    const savings = (t1 && tierId > 1) ? Math.max(0, t1.price * tierId - tier.price) : 0;
+
+    const heroImg = document.getElementById('heroProductImg');
+    const heroBtn = document.getElementById('heroOrderBundleBtn');
+    const topTitleEl = document.getElementById('heroTopTitle');
+    const topSubEl = document.getElementById('heroTopSub');
+    const floatTitleEl = document.getElementById('heroFloatTitle');
+    const floatSubEl = document.getElementById('heroFloatSub');
+
+    const imgSrc = (heroCfg.useCustomImage && heroCfg.customImage) ? heroCfg.customImage : product.image;
+    if (heroImg && imgSrc) {
+        heroImg.src = imgSrc;
+        heroImg.alt = product.name;
+    }
+
+    if (heroBtn) {
+        heroBtn.dataset.heroProduct = product.id;
+        heroBtn.dataset.heroTier = String(tierId);
+        const btnLabel = (heroCfg.btnText || 'اطلب هذه المجموعة الحين').trim();
+        heroBtn.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHTML(btnLabel)}`;
+    }
+
+    if (topTitleEl && heroCfg.topTitle) topTitleEl.textContent = heroCfg.topTitle;
+    if (topSubEl && heroCfg.topSub) topSubEl.textContent = heroCfg.topSub;
+
+    if (floatTitleEl) {
+        floatTitleEl.textContent = heroCfg.floatTitle
+            ? heroCfg.floatTitle
+            : `${product.name} — ${tier.label}: ${tier.price} ريال`;
+    }
+    if (floatSubEl) {
+        floatSubEl.textContent = heroCfg.floatSub
+            ? heroCfg.floatSub
+            : (savings > 0 ? `وفّر ${savings} ريال وتوصيل لكل المملكة` : 'تغليف سري وتوصيل لكل المملكة');
+    }
+
+    lastViewedProductId = product.id;
+}
+
+function recordStorefrontVisit(db) {
+    if (!db) return;
+    const SESSION_FLAG = 'saadah_visit_logged_v1';
+    const VISITOR_ID_KEY = 'saadah_visitor_id_v1';
+    try {
+        // Avoid inflating visits on accidental instant refresh inside the same tab
+        if (sessionStorage.getItem(SESSION_FLAG)) return;
+        sessionStorage.setItem(SESSION_FLAG, '1');
+
+        let visitorId = localStorage.getItem(VISITOR_ID_KEY);
+        let isUnique = false;
+        if (!visitorId) {
+            visitorId = `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+            localStorage.setItem(VISITOR_ID_KEY, visitorId);
+            isUnique = true;
+        }
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        db.collection('visits').add({
+            date: dateStr,
+            createdAtMs: now.getTime(),
+            visitorId,
+            isUnique,
+            source: (ATTRIBUTION && ATTRIBUTION.utm_source) ? String(ATTRIBUTION.utm_source).toLowerCase() : 'direct',
+            landingProduct: (ATTRIBUTION && ATTRIBUTION.landing_product) ? String(ATTRIBUTION.landing_product) : ''
+        }).catch(() => {
+            // Silently ignore if Firestore rules haven't been updated yet
+        });
+    } catch {}
+}
+
+(function initStoreCloudSync() {
+    if (typeof window.getSaadahCloudConfig !== 'function') return;
+    const cfg = window.getSaadahCloudConfig();
+    runtimeSheetsBackupEnabled = cfg.googleSheetsBackup ? cfg.googleSheetsBackup.enabled !== false : true;
+    runtimeSheetsUrl = cfg.googleSheetsBackup?.scriptUrl || CONFIG.SCRIPT_URL;
+
+    if (!window.isFirebaseConfigReady(cfg)) return;
+    const fb = window.initSaadahFirebase(cfg);
+    if (!fb || !fb.db) return;
+    storeDb = fb.db;
+
+    // Fetch store settings (WhatsApp + backup config + Ad Pixels)
+    storeDb.collection('settings').doc('store').get().then(doc => {
+        if (!doc.exists) return;
+        const d = doc.data() || {};
+        if (d.whatsapp) {
+            CONFIG.WHATSAPP_NUMBER = d.whatsapp;
+            if (typeof syncWhatsAppLinks === 'function') syncWhatsAppLinks();
+        }
+        if (typeof d.sheetsBackupEnabled === 'boolean') runtimeSheetsBackupEnabled = d.sheetsBackupEnabled;
+        if (d.sheetsScriptUrl) runtimeSheetsUrl = d.sheetsScriptUrl;
+        if (d.pixels) initPixelsFromFirestore(d.pixels);
+    }).catch(() => {});
+
+    // Fetch store content CMS (Ticker, Coupons, Reviews, FAQ)
+    storeDb.collection('settings').doc('content').get().then(doc => {
+        if (doc.exists) applyContentFromFirestore(doc.data());
+    }).catch(() => {});
+
+    // Record storefront visit (once per browser tab session; marks unique device via localStorage)
+    recordStorefrontVisit(storeDb);
+
+    // Fetch active products (with Supabase image URLs), then apply Hero config linked to product
+    Promise.all([
+        storeDb.collection('products').get().catch(() => null),
+        storeDb.collection('settings').doc('hero').get().catch(() => null)
+    ]).then(([productsSnap, heroSnap]) => {
+        if (productsSnap && !productsSnap.empty) {
+            const list = [];
+            productsSnap.forEach(doc => list.push(Object.assign({ id: doc.id }, doc.data() || {})));
+            list.sort((a, b) => (Number(a.sortOrder) || 999) - (Number(b.sortOrder) || 999));
+            applyRemoteProductsToStorefront(list);
+        }
+        if (heroSnap && heroSnap.exists) {
+            applyHeroConfigFromFirestore(heroSnap.data());
+        }
+    });
+})();
