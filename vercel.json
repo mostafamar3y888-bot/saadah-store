@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/store.admin",
+      "destination": "/store.admin.html"
+    },
+    {
+      "source": "/store.admin/",
+      "destination": "/store.admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/store.admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ]
+}

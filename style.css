@@ -1140,6 +1140,21 @@ a {
     box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
 }
 
+.product-card.value-card {
+    border: 1.5px solid #10b981;
+    box-shadow: 0 22px 48px -20px rgba(6, 95, 70, 0.3);
+}
+
+.spotlight-ribbon.value-ribbon {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(167, 243, 208, 0.45);
+}
+
+.spotlight-ribbon.value-ribbon i {
+    color: #a7f3d0;
+}
+
 .badge-primary { background: var(--sky); }
 .badge-emerald { background: var(--emerald); }
 .badge-amber { background: #d97706; }
@@ -1806,6 +1821,18 @@ a {
     font-size: 0.96rem;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-left: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 16px 16px;
+    cursor: pointer;
 }
 
 .form-group select:disabled {

@@ -1274,10 +1274,11 @@ using (bucket_id = 'products');</pre>
                         <input type="number" id="prodSortOrder" value="10" min="1" step="1">
                     </div>
                     <div class="field">
-                        <label for="prodCategory">تصنيف الفلتر بالمتجر</label>
+                        <label for="prodCategory">شريط وتصنيف المنتج بالمتجر</label>
                         <select id="prodCategory">
-                            <option value="bestseller">الأكثر طلباً (bestseller)</option>
-                            <option value="value">أعلى توفير (value)</option>
+                            <option value="bestseller">الأكثر طلباً — الأنسب للبداية</option>
+                            <option value="value">أعلى توفير — أفضل قيمة</option>
+                            <option value="none">لا شيء (بدون شريط)</option>
                         </select>
                     </div>
                 </div>
@@ -1290,6 +1291,41 @@ using (bucket_id = 'products');</pre>
                 <div class="modal-foot modal-foot-inline">
                     <button type="button" id="cancelProductBtn" class="btn btn-soft">إلغاء</button>
                     <button type="submit" id="saveProductBtn" class="btn btn-gold"><i class="fas fa-floppy-disk"></i> حفظ المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Luxury Owner PIN Modal (replaces native browser prompt) -->
+    <div id="ownerPinModalOverlay" class="modal-overlay modal-overlay-dark" aria-hidden="true">
+        <div class="pin-modal-card" role="dialog" aria-modal="true" aria-labelledby="ownerPinModalTitle">
+            <button type="button" id="closeOwnerPinModalBtn" class="pin-close-btn" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="pin-badge-ring" aria-hidden="true">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <span class="pin-eyebrow">حماية المالك</span>
+            <h3 id="ownerPinModalTitle">إعدادات Firebase و Supabase</h3>
+            <p class="pin-subtitle">أدخل الرمز السري للمالك للوصول إلى مفاتيح الربط وتعديلها.</p>
+
+            <form id="ownerPinModalForm" class="pin-form" novalidate>
+                <div class="input-icon has-toggle">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="ownerPinModalInput" placeholder="أدخل الرمز السري" autocomplete="off" dir="ltr">
+                    <button type="button" class="toggle-pass-btn" data-toggle-pass="ownerPinModalInput" aria-label="إظهار أو إخفاء الرمز">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <p id="ownerPinModalError" class="pin-error-msg" hidden></p>
+                <div class="pin-actions">
+                    <button type="submit" class="btn btn-gold full-width">
+                        <i class="fas fa-lock-open"></i>
+                        <span>فتح الإعدادات</span>
+                    </button>
+                    <button type="button" id="cancelOwnerPinModalBtn" class="btn btn-outline-light full-width">
+                        <span>إلغاء</span>
+                    </button>
                 </div>
             </form>
         </div>

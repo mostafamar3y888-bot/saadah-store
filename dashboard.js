@@ -1246,6 +1246,8 @@ function populateDynamicFilters() {
 
     filterSource.value = sources.includes(prevSrc) ? prevSrc : '';
     filterRegion.value = regions.includes(prevReg) ? prevReg : '';
+    syncCustomSelectUI(filterSource);
+    syncCustomSelectUI(filterRegion);
 }
 
 function statusSelectHTML(order) {
@@ -1358,9 +1360,9 @@ function renderAllOrders() {
 if (clearFiltersBtn) {
     clearFiltersBtn.addEventListener('click', () => {
         if (orderSearch) orderSearch.value = '';
-        if (filterStatus) filterStatus.value = '';
-        if (filterSource) filterSource.value = '';
-        if (filterRegion) filterRegion.value = '';
+        if (filterStatus) { filterStatus.value = ''; syncCustomSelectUI(filterStatus); }
+        if (filterSource) { filterSource.value = ''; syncCustomSelectUI(filterSource); }
+        if (filterRegion) { filterRegion.value = ''; syncCustomSelectUI(filterRegion); }
         renderAllOrders();
     });
 }
@@ -1669,6 +1671,7 @@ function populateUtmProductSelect() {
     const list = products.length ? products : DEFAULT_PRODUCTS_SEED;
     sel.innerHTML = list.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.id)} — ${escapeHTML(p.name)}</option>`).join('');
     if (list.some(p => p.id === prev)) sel.value = prev;
+    syncCustomSelectUI(sel);
     updateUtmBuilder();
 }
 
@@ -1737,6 +1740,7 @@ function refreshProductsUI() {
             .map(k => `<span>${escapeHTML(tiersObj[k].label || `${k}`)}: ${tiersObj[k].price} ريال</span>`)
             .join('');
 
+        const curCat = p.category === 'value' ? 'value' : (p.category === 'none' ? 'none' : 'bestseller');
         return `
             <article class="prod-dash-card ${isActive ? '' : 'is-hidden'}">
                 <div class="prod-card-media">
@@ -1766,6 +1770,17 @@ function refreshProductsUI() {
                         </div>
                     </div>
                     <div class="prod-tier-pills">${tierPills}</div>
+                    <div class="prod-cat-toggle" role="group" aria-label="شريط وتصنيف المنتج بالمتجر">
+                        <button type="button" class="cat-toggle-btn ${curCat === 'bestseller' ? 'active bestseller' : ''}" data-set-category="bestseller" data-product-id="${escapeHTML(p.id)}">
+                            <i class="fas fa-crown"></i> الأكثر طلباً
+                        </button>
+                        <button type="button" class="cat-toggle-btn ${curCat === 'value' ? 'active value' : ''}" data-set-category="value" data-product-id="${escapeHTML(p.id)}">
+                            <i class="fas fa-tags"></i> أعلى توفير
+                        </button>
+                        <button type="button" class="cat-toggle-btn ${curCat === 'none' ? 'active none' : ''}" data-set-category="none" data-product-id="${escapeHTML(p.id)}">
+                            <i class="fas fa-ban"></i> لا شيء
+                        </button>
+                    </div>
                     <div class="prod-card-actions">
                         <button type="button" class="btn btn-soft" data-edit-product="${escapeHTML(p.id)}">
                             <i class="fas fa-pen"></i> تعديل
@@ -1843,6 +1858,8 @@ function openProductModal(productId = null) {
 
     productModalOverlay.classList.add('open');
     productModalOverlay.setAttribute('aria-hidden', 'false');
+    enhanceAllDashboardSelects(productModalOverlay);
+    syncCustomSelectUI(document.getElementById('prodCategory'));
 }
 
 function closeProductModal() {
@@ -2003,6 +2020,7 @@ function populateHeroTierOptions(product, selectedTier) {
         return `<option value="${k}">${escapeHTML(t.label)} — ${t.price} ريال${extra}</option>`;
     }).join('');
     tierSel.value = String(prev);
+    syncCustomSelectUI(tierSel);
 }
 
 function toggleHeroCustomUploadUI() {
@@ -2068,6 +2086,7 @@ function populateHeroForm() {
     prodSel.innerHTML = pool.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (${escapeHTML(p.id)})</option>`).join('');
     const targetId = pool.some(p => p.id === heroConfig.productId) ? heroConfig.productId : pool[0]?.id;
     if (targetId) prodSel.value = targetId;
+    syncCustomSelectUI(prodSel);
 
     const product = getHeroSelectedProduct(targetId);
     populateHeroTierOptions(product, heroConfig.tier || 2);
@@ -2388,6 +2407,7 @@ document.addEventListener('change', async (e) => {
     } catch (err) {
         sel.value = prevStatus;
         sel.dataset.status = prevStatus;
+        syncCustomSelectUI(sel);
         toast(err.message, 'error');
     }
 });
@@ -2410,6 +2430,27 @@ document.addEventListener('click', async (e) => {
 
     const editProdBtn = e.target.closest('[data-edit-product]');
     if (editProdBtn) { openProductModal(editProdBtn.dataset.editProduct); return; }
+
+    const setCatBtn = e.target.closest('[data-set-category][data-product-id]');
+    if (setCatBtn) {
+        const prodId = setCatBtn.dataset.productId;
+        const rawCat = setCatBtn.dataset.setCategory;
+        const nextCategory = rawCat === 'value' ? 'value' : (rawCat === 'none' ? 'none' : 'bestseller');
+        const p = products.find(x => x.id === prodId);
+        const curCat = p?.category === 'value' ? 'value' : (p?.category === 'none' ? 'none' : 'bestseller');
+        if (!p || curCat === nextCategory) return;
+        setCatBtn.disabled = true;
+        try {
+            await saveProductRemote(Object.assign({}, p, { category: nextCategory }), false);
+            if (isDemoMode) refreshProductsUI();
+            const labelMap = { bestseller: 'الأكثر طلباً', value: 'أعلى توفير', none: 'لا شيء (بدون شريط)' };
+            toast(`تم تحديث "${p.name}" إلى "${labelMap[nextCategory]}" على المتجر!`);
+        } catch (err) {
+            toast(err.message, 'error');
+            setCatBtn.disabled = false;
+        }
+        return;
+    }
 
     const toggleProdBtn = e.target.closest('[data-toggle-product]');
     if (toggleProdBtn) {
@@ -2631,16 +2672,64 @@ document.getElementById('resetCloudOverrideBtn')?.addEventListener('click', () =
     setTimeout(() => window.location.reload(), 700);
 });
 
-// Quick Cloud Config Modal (from Login Gate — also protected by owner PIN)
+// Quick Cloud Config Modal (from Login Gate — protected by Luxury Owner PIN Modal)
+const ownerPinModalOverlay = document.getElementById('ownerPinModalOverlay');
+const ownerPinModalInput = document.getElementById('ownerPinModalInput');
+const ownerPinModalError = document.getElementById('ownerPinModalError');
+
+function openOwnerPinModal() {
+    if (!ownerPinModalOverlay) return;
+    if (ownerPinModalError) ownerPinModalError.hidden = true;
+    if (ownerPinModalInput) {
+        ownerPinModalInput.value = '';
+        ownerPinModalInput.type = 'password';
+    }
+    const eyeIcon = ownerPinModalOverlay.querySelector('.toggle-pass-btn i');
+    if (eyeIcon) eyeIcon.className = 'far fa-eye';
+    ownerPinModalOverlay.querySelector('.toggle-pass-btn')?.classList.remove('is-showing');
+    ownerPinModalOverlay.classList.add('open');
+    ownerPinModalOverlay.setAttribute('aria-hidden', 'false');
+    setTimeout(() => ownerPinModalInput?.focus(), 100);
+}
+
+function closeOwnerPinModal() {
+    ownerPinModalOverlay?.classList.remove('open');
+    ownerPinModalOverlay?.setAttribute('aria-hidden', 'true');
+}
+
+document.getElementById('closeOwnerPinModalBtn')?.addEventListener('click', closeOwnerPinModal);
+document.getElementById('cancelOwnerPinModalBtn')?.addEventListener('click', closeOwnerPinModal);
+ownerPinModalOverlay?.addEventListener('click', (e) => {
+    if (e.target === ownerPinModalOverlay) closeOwnerPinModal();
+});
+
+document.getElementById('ownerPinModalForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = (ownerPinModalInput?.value || '').trim();
+    if (entered === OWNER_SECRETS_PIN) {
+        ownerSecretsUnlocked = true;
+        closeOwnerPinModal();
+        populateCloudConfigForms();
+        quickConfigOverlay?.classList.add('open');
+        quickConfigOverlay?.setAttribute('aria-hidden', 'false');
+        toast('تم فتح إعدادات المالك!');
+    } else {
+        if (ownerPinModalError) {
+            ownerPinModalError.textContent = 'الرمز السري غير صحيح — حاول مرة أخرى';
+            ownerPinModalError.hidden = false;
+            // Re-trigger shake animation
+            ownerPinModalError.style.animation = 'none';
+            void ownerPinModalError.offsetHeight;
+            ownerPinModalError.style.animation = '';
+        }
+        ownerPinModalInput?.focus();
+    }
+});
+
 function openQuickConfigModal() {
     if (!ownerSecretsUnlocked) {
-        const entered = prompt('أدخل الرمز السري للمالك لفتح إعدادات Firebase و Supabase:');
-        if (entered === null) return;
-        if (entered.trim() !== OWNER_SECRETS_PIN) {
-            toast('الرمز السري غير صحيح!', 'error');
-            return;
-        }
-        ownerSecretsUnlocked = true;
+        openOwnerPinModal();
+        return;
     }
     populateCloudConfigForms();
     quickConfigOverlay?.classList.add('open');
@@ -2927,6 +3016,195 @@ document.addEventListener('click', async (e) => {
 });
 
 // ==========================================
+// 15C. Custom Luxury Dropdown System (auto-enhances all <select> in dashboard)
+// ==========================================
+let activeCustomMenu = null;
+let activeCustomWrap = null;
+let activeCustomSelect = null;
+
+function statusDotClass(val) {
+    return `st-${String(val || '').trim().replace(/\s+/g, '-')}`;
+}
+
+function closeActiveCustomDropdown() {
+    if (activeCustomMenu) {
+        activeCustomMenu.remove();
+        activeCustomMenu = null;
+    }
+    if (activeCustomWrap) {
+        activeCustomWrap.classList.remove('is-open');
+        const trig = activeCustomWrap.querySelector('.cselect-trigger');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+        activeCustomWrap = null;
+    }
+    activeCustomSelect = null;
+}
+
+function syncCustomSelectUI(sel) {
+    const wrap = sel._cselectWrap;
+    if (!wrap) return;
+    const isStatus = sel.classList.contains('status-select');
+    const selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
+    const labelText = selectedOpt ? selectedOpt.textContent : '—';
+    const labelEl = wrap.querySelector('.cselect-label');
+    if (labelEl) {
+        labelEl.innerHTML = isStatus
+            ? `<span class="cselect-dot ${escapeHTML(statusDotClass(sel.value))}"></span><span>${escapeHTML(labelText)}</span>`
+            : escapeHTML(labelText);
+    }
+    if (isStatus) {
+        wrap.dataset.status = sel.value || 'جديد';
+    }
+    wrap.classList.toggle('is-disabled', Boolean(sel.disabled));
+}
+
+function openCustomDropdown(sel, wrap) {
+    if (activeCustomSelect === sel) {
+        closeActiveCustomDropdown();
+        return;
+    }
+    closeActiveCustomDropdown();
+    if (sel.disabled) return;
+
+    const isStatus = sel.classList.contains('status-select');
+    const menu = document.createElement('div');
+    menu.className = 'cselect-menu';
+    menu.setAttribute('role', 'listbox');
+
+    Array.from(sel.options).forEach((opt) => {
+        if (opt.hidden) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cselect-option${opt.value === sel.value ? ' is-selected' : ''}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', String(opt.value === sel.value));
+        const dotHTML = isStatus ? `<span class="cselect-dot ${escapeHTML(statusDotClass(opt.value))}"></span>` : '';
+        btn.innerHTML = `<span class="cselect-option-main">${dotHTML}<span>${escapeHTML(opt.textContent)}</span></span><i class="fas fa-check cselect-check"></i>`;
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const changed = sel.value !== opt.value;
+            sel.value = opt.value;
+            syncCustomSelectUI(sel);
+            closeActiveCustomDropdown();
+            if (changed) {
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+        menu.appendChild(btn);
+    });
+
+    document.body.appendChild(menu);
+
+    // Position menu cleanly using fixed viewport coordinates (never clipped!)
+    const rect = wrap.getBoundingClientRect();
+    const minW = Math.max(rect.width, isStatus ? 148 : 168);
+    menu.style.minWidth = `${minW}px`;
+    const menuRect = menu.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom - 12;
+    const spaceAbove = rect.top - 12;
+
+    if (spaceBelow >= menuRect.height || spaceBelow >= spaceAbove) {
+        menu.style.top = `${Math.min(window.innerHeight - menuRect.height - 10, rect.bottom + 6)}px`;
+    } else {
+        menu.style.top = `${Math.max(10, rect.top - menuRect.height - 6)}px`;
+    }
+
+    // Align right edge with trigger in RTL and clamp inside viewport
+    let leftPos = rect.right - menuRect.width;
+    if (leftPos < 10) leftPos = 10;
+    if (leftPos + menuRect.width > window.innerWidth - 10) {
+        leftPos = window.innerWidth - menuRect.width - 10;
+    }
+    menu.style.left = `${leftPos}px`;
+
+    wrap.classList.add('is-open');
+    wrap.querySelector('.cselect-trigger')?.setAttribute('aria-expanded', 'true');
+    activeCustomMenu = menu;
+    activeCustomWrap = wrap;
+    activeCustomSelect = sel;
+}
+
+function enhanceSelectElement(sel) {
+    if (!sel || sel.dataset.cselectReady === '1') {
+        if (sel && sel._cselectWrap) syncCustomSelectUI(sel);
+        return;
+    }
+    sel.dataset.cselectReady = '1';
+
+    const isStatus = sel.classList.contains('status-select');
+    const isFull = Boolean(sel.closest('.field'));
+    const isCoupon = Boolean(sel.closest('.coupon-add-form'));
+
+    const wrap = document.createElement('div');
+    wrap.className = `cselect-wrap${isStatus ? ' is-status' : ''}${isFull ? ' is-full' : ''}${isCoupon ? ' is-coupon' : ''}`;
+    if (isStatus) wrap.dataset.status = sel.value || 'جديد';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'cselect-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = `<span class="cselect-label"></span><i class="fas fa-chevron-down cselect-chevron"></i>`;
+
+    trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCustomDropdown(sel, wrap);
+    });
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    wrap.appendChild(trigger);
+    sel.classList.add('cselect-native-hidden');
+    sel.tabIndex = -1;
+    sel._cselectWrap = wrap;
+
+    syncCustomSelectUI(sel);
+    sel.addEventListener('change', () => syncCustomSelectUI(sel));
+}
+
+function enhanceAllDashboardSelects(root = document) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('select').forEach(enhanceSelectElement);
+}
+
+document.addEventListener('click', (e) => {
+    if (!activeCustomMenu) return;
+    if (activeCustomMenu.contains(e.target) || activeCustomWrap?.contains(e.target)) return;
+    closeActiveCustomDropdown();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        if (activeCustomMenu) closeActiveCustomDropdown();
+        if (ownerPinModalOverlay?.classList.contains('open')) closeOwnerPinModal();
+    }
+});
+
+window.addEventListener('resize', closeActiveCustomDropdown);
+window.addEventListener('scroll', (e) => {
+    if (activeCustomMenu && !activeCustomMenu.contains(e.target)) {
+        closeActiveCustomDropdown();
+    }
+}, true);
+
+// Auto-enhance dynamically added selects & keep option lists synced
+const cselectObserver = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+        if (m.type === 'childList') {
+            if (m.target.tagName === 'SELECT') {
+                syncCustomSelectUI(m.target);
+            }
+            m.addedNodes.forEach(node => {
+                if (node.nodeType !== 1) return;
+                if (node.tagName === 'SELECT') enhanceSelectElement(node);
+                else if (node.querySelectorAll) enhanceAllDashboardSelects(node);
+            });
+        }
+    }
+});
+
+// ==========================================
 // 16. Bootstrap (Firebase Auth State Observer)
 // ==========================================
 (function init() {
@@ -2934,6 +3212,8 @@ document.addEventListener('click', async (e) => {
     populateCloudConfigForms();
     populateUtmProductSelect();
     setOwnerSecretsLocked(false);
+    enhanceAllDashboardSelects(document);
+    cselectObserver.observe(document.body, { childList: true, subtree: true });
 
     if (fbServices && fbServices.auth) {
         fbServices.auth.onAuthStateChanged((user) => {

@@ -631,36 +631,42 @@ document.querySelectorAll('.guide-card[data-jump-product]').forEach(cardBtn => {
 // ==========================================
 // 12. Product Filter Tabs & Photo Review Filters
 // ==========================================
-const filterTabs = document.querySelectorAll('.filter-tab');
-const productCards = document.querySelectorAll('.product-card');
+function normalizeProductCategory(cat) {
+    if (cat === 'value') return 'value';
+    if (cat === 'none') return 'none';
+    return 'bestseller';
+}
 
-filterTabs.forEach(tab => {
+function applyProductFilter(filter) {
+    const activeFilter = filter || document.querySelector('.filter-tab.active')?.dataset.filter || 'all';
+    document.querySelectorAll('.product-card').forEach(card => {
+        const cardCat = normalizeProductCategory(card.dataset.category);
+        const show = activeFilter === 'all' || cardCat === activeFilter;
+        card.classList.toggle('hidden-by-filter', !show);
+        if (show) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }
+    });
+}
+
+document.querySelectorAll('.filter-tab').forEach(tab => {
     tab.addEventListener('click', () => {
         const filter = tab.dataset.filter;
-        filterTabs.forEach(t => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
             const active = t === tab;
             t.classList.toggle('active', active);
             t.setAttribute('aria-selected', String(active));
         });
-        productCards.forEach(card => {
-            const show = filter === 'all' || card.dataset.category === filter;
-            card.classList.toggle('hidden-by-filter', !show);
-            if (show) {
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }
-        });
+        applyProductFilter(filter);
     });
 });
 
-const reviewFilterBtns = document.querySelectorAll('.review-filter-btn');
-const reviewCards = document.querySelectorAll('.review-card');
-
-reviewFilterBtns.forEach(btn => {
+document.querySelectorAll('.review-filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         const filter = btn.dataset.reviewFilter;
-        reviewFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
-        reviewCards.forEach(card => {
+        document.querySelectorAll('.review-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.review-card').forEach(card => {
             let show = true;
             if (filter === 'photo') show = card.dataset.hasPhoto === 'true';
             else if (filter !== 'all') show = card.dataset.city === filter;
@@ -2005,6 +2011,16 @@ function applyContentFromFirestore(content) {
     }
 }
 
+function buildTopRibbonHTML(category) {
+    if (category === 'bestseller') {
+        return `<div class="spotlight-ribbon"><i class="fas fa-crown"></i> الأكثر طلباً — الأنسب للبداية</div>`;
+    }
+    if (category === 'value') {
+        return `<div class="spotlight-ribbon value-ribbon"><i class="fas fa-tags"></i> أعلى توفير — أفضل قيمة</div>`;
+    }
+    return '';
+}
+
 function buildStorefrontCardHTML(p) {
     const t1 = p.tiers?.[1] || { label: 'حبة وحدة', price: 0, qtyPacks: 1 };
     const t2 = p.tiers?.[2] || { label: 'حبتين', price: 0, qtyPacks: 2 };
@@ -2013,16 +2029,18 @@ function buildStorefrontCardHTML(p) {
     const save3 = Math.max(0, t1.price * 3 - t3.price);
     const unit2 = (t2.price / 2).toFixed(1).replace(/\.0$/, '');
     const unit3 = (t3.price / 3).toFixed(1).replace(/\.0$/, '');
-    const isSpotlight = p.id === 'basic';
-    const ribbonHTML = isSpotlight && p.badge
-        ? `<div class="spotlight-ribbon"><i class="fas fa-crown"></i> ${escapeHTML(p.badge)}</div>`
-        : '';
-    const mediaBadgeHTML = !isSpotlight && p.badge
-        ? `<span class="product-badge badge-primary">${escapeHTML(p.badge)}</span>`
+    const cat = normalizeProductCategory(p.category);
+    const cardStateClass = cat === 'bestseller' ? 'spotlight-card' : (cat === 'value' ? 'value-card' : '');
+    const ribbonHTML = buildTopRibbonHTML(cat);
+    const cleanBadge = String(p.badge || '').trim();
+    const badgeDuplicatesRibbon = (cat === 'bestseller' && cleanBadge.includes('الأكثر طلباً'))
+        || (cat === 'value' && cleanBadge.includes('أعلى توفير'));
+    const mediaBadgeHTML = cleanBadge && !badgeDuplicatesRibbon
+        ? `<span class="product-badge badge-primary">${escapeHTML(cleanBadge)}</span>`
         : '';
 
     return `
-        <article class="product-card ${isSpotlight ? 'spotlight-card' : ''}" id="card-${escapeHTML(p.id)}" data-product-id="${escapeHTML(p.id)}" data-category="${escapeHTML(p.category || 'bestseller')}">
+        <article class="product-card ${cardStateClass}" id="card-${escapeHTML(p.id)}" data-product-id="${escapeHTML(p.id)}" data-category="${escapeHTML(cat)}">
             ${ribbonHTML}
             <div class="product-media" data-quick-view="${escapeHTML(p.id)}" role="button" tabindex="0" aria-label="عرض تفاصيل ${escapeHTML(p.name)}">
                 ${mediaBadgeHTML}
@@ -2099,7 +2117,7 @@ function applyRemoteProductsToStorefront(remoteList) {
             name: p.name || p.id,
             sheetKey: p.sheetKey || p.id,
             badge: p.badge || '',
-            category: p.category || 'bestseller',
+            category: normalizeProductCategory(p.category),
             shortDesc: p.shortDesc || '',
             image: p.image || 'image/image-1.jpeg',
             contents: Array.isArray(p.contents) && p.contents.length ? p.contents : ['عبوة أصلية مغلقة بإحكام', 'تغليف شحن سري وآمن'],
@@ -2132,9 +2150,16 @@ function applyRemoteProductsToStorefront(remoteList) {
             }).join('');
     }
 
-    // 4. Update "كل العروض (N)" tab count
+    // 4. Update filter tab counts & re-apply the currently active filter tab
+    const bestsellerCount = activeList.filter(p => normalizeProductCategory(p.category) === 'bestseller').length;
+    const valueCount = activeList.filter(p => normalizeProductCategory(p.category) === 'value').length;
     const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+    const bestTab = document.querySelector('.filter-tab[data-filter="bestseller"]');
+    const valTab = document.querySelector('.filter-tab[data-filter="value"]');
     if (allTab) allTab.textContent = `كل العروض (${activeList.length})`;
+    if (bestTab) bestTab.textContent = `الأكثر طلباً (${bestsellerCount})`;
+    if (valTab) valTab.textContent = `أعلى توفير (${valueCount})`;
+    applyProductFilter();
 
     // 5. Rebuild Showcase thumbnails & preview from Firestore/Supabase products
     const thumbsContainer = document.getElementById('showcaseThumbs');
@@ -2267,19 +2292,34 @@ function recordStorefrontVisit(db) {
     // Record storefront visit (once per browser tab session; marks unique device via localStorage)
     recordStorefrontVisit(storeDb);
 
-    // Fetch active products (with Supabase image URLs), then apply Hero config linked to product
-    Promise.all([
-        storeDb.collection('products').get().catch(() => null),
-        storeDb.collection('settings').doc('hero').get().catch(() => null)
-    ]).then(([productsSnap, heroSnap]) => {
-        if (productsSnap && !productsSnap.empty) {
+    // Fetch Hero config + listen to products in real time so dashboard changes appear immediately
+    let latestHeroConfig = null;
+    storeDb.collection('settings').doc('hero').get().then(doc => {
+        if (doc.exists) {
+            latestHeroConfig = doc.data();
+            applyHeroConfigFromFirestore(latestHeroConfig);
+        }
+    }).catch(() => {});
+
+    storeDb.collection('products').onSnapshot(
+        (productsSnap) => {
+            if (!productsSnap || productsSnap.empty) return;
             const list = [];
             productsSnap.forEach(doc => list.push(Object.assign({ id: doc.id }, doc.data() || {})));
             list.sort((a, b) => (Number(a.sortOrder) || 999) - (Number(b.sortOrder) || 999));
             applyRemoteProductsToStorefront(list);
+            if (latestHeroConfig) applyHeroConfigFromFirestore(latestHeroConfig);
+        },
+        () => {
+            // Fallback to single get if realtime listener is unavailable
+            storeDb.collection('products').get().then(productsSnap => {
+                if (!productsSnap || productsSnap.empty) return;
+                const list = [];
+                productsSnap.forEach(doc => list.push(Object.assign({ id: doc.id }, doc.data() || {})));
+                list.sort((a, b) => (Number(a.sortOrder) || 999) - (Number(b.sortOrder) || 999));
+                applyRemoteProductsToStorefront(list);
+                if (latestHeroConfig) applyHeroConfigFromFirestore(latestHeroConfig);
+            }).catch(() => {});
         }
-        if (heroSnap && heroSnap.exists) {
-            applyHeroConfigFromFirestore(heroSnap.data());
-        }
-    });
+    );
 })();
